@@ -75,6 +75,23 @@ shows a "Cite this repository" entry from it. The archived release is on
 Zenodo: version 1.0.0 DOI [`10.5281/zenodo.25629215`](https://doi.org/10.5281/zenodo.25629215)
 (all versions: [`10.5281/zenodo.25629214`](https://doi.org/10.5281/zenodo.25629214)).
 
+BibTeX for version 1.0.0 (replace the `doi`/`url` with the concept DOI
+`10.5281/zenodo.25629214` to cite all versions):
+
+```bibtex
+@software{boldmadman2026seamgap,
+  author    = {Boldmadman},
+  title     = {seamgap: seamless radix systems, τ0π invariants, and Z3 clock-model scaling data},
+  year      = {2026},
+  month     = dec,
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25629215},
+  url       = {https://doi.org/10.5281/zenodo.25629215},
+  note      = {Concept DOI (all versions): 10.5281/zenodo.25629214}
+}
+```
+
 ## License
 
 Dual-licensed under your choice of either the MIT License
