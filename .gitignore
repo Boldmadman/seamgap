@@ -6,3 +6,4 @@ __pycache__/
 .lake/
 .DS_Store
 *.log.tmp
+.nfs*
