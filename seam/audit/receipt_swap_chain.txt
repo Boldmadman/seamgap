@@ -1,0 +1,44 @@
+回执：交换形式化与闭式链 Lean 探针（T0pi_swap_chain_probe.lean）
+日期：2026-12-09（R2 第八轮 Lean 化，三探针之一）
+
+== 编译验证 ==
+命令：LEAN_NUM_THREADS=1 lean T0pi_swap_chain_probe.lean
+（环境：Lean 4.36 纯 core，无 Mathlib，ELAN_HOME=$HOME/.elan）
+结果：EXIT=0，零 sorry，零 Classical.choice（仅 7 条 unused-simp 警告，无错误）。
+
+公理审计（#print axioms，19 定理全部干净，仅 [propext, Quot.sound]）：
+  'exchange_intrusive' / 'intrusive_exchange'：交换框架两定理
+  'chainB_top_sum'：顶段净余恒等式（一般 a）
+  'chainB0_sum' 'chainA0_sum' 'chainB1a_sum' 'chainB1b_sum' 'chainA1a_sum' 'chainA1b_sum'：
+      六条闭式链链和（B0=7207056·5^(N−10)、A0=2558569·5^(N−10)、
+      B1a=144318411、B1b=36896536、A1a=11931589、A1b=99822214，均 ·5^(N−12)）
+  'chainB0_bound' 'chainA0_bound' 'chainB1a_bound' 'chainB1b_bound'
+  'chainA1a_bound' 'chainA1b_bound'：六链全部落入 (0, w_0)
+  'evalW_mem_Dnum'：子集和封闭于层谱 Dnum 9 5 N
+  'factorB0_intrusive' 'factorA0_intrusive'：B0/A0 因子侵入定理（主结论）
+  'neg_control_degenerate'：阴性对照（退化位串不产生侵入）
+
+== 核心构造 ==
+1. exchange_intrusive：兼容 ε（ε i = 1 → b i = false；ε i = -1 → b i = true；
+   ε i = 0 自由）且 0 < Σε_i·w_i < w_0 时，构造 c（ε=1 取 true、ε=−1 取 false、
+   其余照抄 b）使 evalW w c K = evalW w b K + Σε_i·w_i 落入 (u, u+w_0)。
+   关键归纳 key：逐位累加，三分支（±1、0）各一；ite 归约需
+   Bool.false_eq_true + reduceIte（reduceIte 单独不归约 if false = true），
+   cast 推升需 Int.natCast_add（Int.ofNat_add 不存在）。
+2. wgt_low / wgt_top_seg：β=9/5 层谱权重分解 w_i = 9^i·5^{N−i} 的低位与顶段
+   分解；cast 归一用 Int.natCast_mul + Int.natCast_pow（OfNat/ofNat 幂形差异
+   由 rfl 收口）。
+3. pow5_pos / pow5_split：5 的幂之正性与按位拆分（cast 形式），支撑六链界限。
+4. factorB0/A0_intrusive：hcompat 逐位核验（11 情形：0..9 精确 + i=10+i10 且
+   i10=0）+ hsum（链和闭式）+ exchange_intrusive ⟹ 侵入和存在。
+   hcompat 的 patBits 位值改手工证明（rw [patBits]; simp only [h_k]; rfl），
+   规避全量 simp 引入的 Classical.choice（simp 经 Nat.div_self 等路径拖入）。
+5. sigSum_vanish：ε 在 [K, K') 为零则符号和不变；归纳需补 K = k 中间情形
+   （原证明漏掉，omega 反例暴露）。
+
+== 阴性对照 ==
+neg_control_degenerate：全零位串（退化模式）下不产生侵入和，框架不平凡化。
+
+== 与 Python 原型对应 ==
+borrow_chain_proof.py 第八轮：六条链常数逐一核对一致
+（11931589、99822214 与修正后 chainA1a/chainA1b 定义一致）。

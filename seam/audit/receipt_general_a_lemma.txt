@@ -1,0 +1,39 @@
+回执：一般 a 借位链续链递归引理主体·第一梯队（第二十四轮）
+日期：2026-12-16 00:00
+文件：T0pi_borrow_general_a_lemma.lean（与 seam/ 主副本同步）
+环境：Lean 4.36.0 纯 core，零 import，零 sorry，零 Classical.choice
+
+== 新证定理（3 组 5 条，全部 a 无关） ==
+L1  pair_super_odd（S1′′ 奇侧超递增）：
+    Rsum N k + 5^N < wgt N (2k+1) 对一切 k（2k+1 ≤ N）。
+    归纳步核心恒等式：w_{2k+1} + w_{2k+2} < w_{2k+3}
+    （公共因子 M = 9^(2k+1)·5^(N-2k-2) 缩放后 5M + 9M < 9M·9/5，即 70M < 81M）。
+    与试点 S1（偶侧）构成顶端选项排除的双侧引擎。
+L2  no_prune_all_prefixes（S3 组装，完备性方向）：
+    窗口残差 0 < δ < w_0 的合法 completion（每对 |c_j| ≤ w_{2j}，e0 ∈ {0,1}）
+    的每一个截断层 k（1 ≤ k ≤ p），上层前缀残差 δ − e0·w_0 − Σ_{j≤k} c_j
+    均落在剪枝半径 (−(Rsum N k + w_0), Rsum N k + w_0) 内。
+    = prune_necessity 的全层封装：以 |S| < Rsum N k + w_0 为半径的 DFS 剪枝
+    在每一层都不剪掉合法 completion。
+L3  top_pair_binary / top_pair_forcing（结构性方向第一步：顶端二叉强制）：
+    窗口残差分解中最高对 p 的贡献取四选项菜单之一时，
+    o4 = w_{2p} 被 S1+窗口上界排除（δ ≥ w_{2p} − Rsum > 5^N > δ，矛盾），
+    o1 = −w_{2p−1} 被 S1′′+窗口下界排除（δ ≤ −w_{2p−1} + Rsum + w_0 < 0 < δ，矛盾），
+    菜单四选一收成二选一：c_p = 0 或 c_p = w_{2p} − w_{2p−1}。
+
+== 验证 ==
+- 单文件编译 rc=0（约 1 秒）。
+- verify.sh 升至 25 编译步（第 25 步 + 公理审计 tmp25），全量回归 rc=0 全绿。
+- 公理审计：pair_super / pair_super_odd / no_prune_all_prefixes /
+  top_pair_binary / top_pair_forcing 全部 [propext, Quot.sound]。
+  日志中 Classical.choice 匹配行均为步骤横幅文案与既有 T0piBridge.seam_weak_iff
+  （Mathlib 桥接，历来如此），无 sorryAx。
+
+== 结构性发现（本轮分析，未形式化） ==
+- 顶端二叉强制对 e0 ∈ {0,1} 两案统一成立，关键加强是 S1′′：
+  Rsum N (p−1) + w_0 < w_{2p−1}（归纳步 14/9 < 9/5）。
+- 递归不能平凡迭代：非零交换后残差 δ − (w_{2p}−w_{2p−1}) 不再落窗
+  （(4/9)w_{2p} 型量级），下一步不变量需改用阈值
+  θ_p = w_{2p} − w_{2p−1} − Rsum N (p−1) = 5^N[81/56 − (9/1400)(81/25)^(p−1)]
+  的符号（θ_p > 0 ⟺ (81/25)^(p−1) < 225 ⟺ p ≤ 5）——
+  这给出「链长有界」的定量刻画入口，下一梯队从残差不变量入手。

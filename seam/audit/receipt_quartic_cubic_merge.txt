@@ -1,0 +1,8 @@
+# quartic/cubic 类结构探针并入回执（R2 第十四轮，2026-12-10）
+
+并入文件：T0pi_quartic_cubic_class_probe.lean（纯 core Lean 4.36，零 sorry）
+verify.sh：扩至 13 步（新增 [8/13] plastic 显式编译步、[12/13] quartic_cubic 编译步；公理段新增 tmp12 打印 11 个主定理公理）
+全量复跑：EXIT=0，12 个源文件全部编译通过
+新探针公理：cubic_inv/c1_val/gap1/c_distinct/rewriteA/rewriteE/rewriteD/c2_c1_shift/shift_gap/quartic_tmax/quartic_d1_seed 全部 does not depend on any axioms（纯 decide，零公理）
+其余文件公理：仅 [propext, Quot.sound]（T0piBridge.seam_weak_iff 另含 Classical.choice，系原有行为）；T0pi_gap.lean 按设计跳过（Mathlib 不可解析）
+环境：elan 4.36.0（Lean 4.36.0 工具链），LEAN_NUM_THREADS=1，单文件 lean 调用

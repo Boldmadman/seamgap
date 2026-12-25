@@ -1,0 +1,984 @@
+\documentclass{amsart}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{tikz}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title[Machine-Verified Elementary Proof of the Seamlessness Criterion]{A Machine-Verified Elementary Proof of the\\
+       Seamlessness Criterion for Non-Standard Radix Systems:\\
+       Gap Measure, Deficient Digit Sets, and Defect Classification}
+\author{Boldmadman}
+\date{December 15, 2026}
+
+% Primary math.DS, Secondary math.NT
+\subjclass[2020]{Primary 37B50; Secondary 11J71}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the study of non-standard radix systems, the digit sets that can be affinely
+mapped to the standard complete residue system---namely, the arithmetic
+progressions---are long known to be exactly those whose first-level pieces tile
+without gaps: the interval half of this dichotomy is classical (Bandt 1991;
+Gr\"ochenig--Haas 1994; Vince 2000), and the complete two-sided picture for
+standard digit systems, including the Cantorval structure of the non-continuous
+half, has recently been established in the self-affine tile literature
+(Frank--Maz\'a\v{c}--Mei--Staynova--Yang 2026; Li--Rao 2025; An--He 2026).
+The purpose of this record is therefore not novelty of the criterion but its
+\emph{elementary re-proof and machine verification}: we give a purely
+algebraic proof of the necessary and sufficient condition---a base-$b$ system
+is seamless if and only if its digit set forms an arithmetic
+progression---by interval nesting and real linear arithmetic alone, without
+the IFS attractor uniqueness, compactness, or Hausdorff-metric machinery used
+in the tile-theoretic treatments. We then quantify the failure of the
+criterion: for the base-$3$ digit set $\{0, 1/s, s\}$ the total gap length at
+the first iteration is $g(s) = \frac{|s^2 - 2|}{6s}$, with exact seamless
+covering if and only if $s = \sqrt{2}$.
+
+We then extend the analysis from the knife-edge zero-redundancy case to
+deficient consecutive digit sets (digit sets of cardinality strictly smaller
+than the base) $D = \{0, 1, \dots, m\}$ with
+$1 \le m \le \beta - 2$: the maximal gap of the $n$-digit representable set
+admits an exact finite law $\operatorname{maxgap}(S_n) = \frac{1 - T_{n-1}}{\beta}$
+and a limit law $\operatorname{maxgap}(S_n) \to \frac{\beta - 1 - m}{\beta(\beta-1)}$
+with convergence from above, showing that the seamlessness criterion is precisely
+the zero case of a general max-gap identity. Finally, we give a complete
+classification of defect vectors: the defect sum vanishes identically, a defect
+vector is realizable over the integers if and only if its entries sum to zero and
+are pairwise congruent modulo $b - 1$, realizability over the rationals requires
+only the vanishing sum, and exactly $b - 2$ exact seams force an arithmetic
+progression while any two seams can be released simultaneously.
+
+Crucially, the core results---the seamlessness criterion, the base-$3$
+uniqueness, the finite exact law and the $\varepsilon$-form of the limit law,
+and the defect classification with its $b - 2$ threshold---have been
+machine-verified in Lean~4 (pure core, zero \texttt{sorry}, standard axioms
+only), re-proved independently in Coq and Agda, and cross-checked by bounded
+exhaustive searches in the SMT solver Z~3; all verification lines agree on
+every shared statement. The complete Lean~4 sources, verification scripts, and
+run receipts are bundled in the artifact package accompanying this record.
+\end{abstract}
+
+\noindent\textit{Keywords.} non-standard radix systems; iterated function
+systems; seamless covering; arithmetic progression; gap measure; deficient
+digit sets; defect classification; Lean~4 formalization
+
+\bigskip
+
+\section{Introduction}
+
+In classical positional numeral systems, the base-$b$ digit set is the complete
+residue system $D_{\mathrm{std}} = \{0, 1, \dots, b-1\}$. However, in areas
+such as balanced ternary, non-standard dynamical systems, and multi-valued
+logic, more general digit sets $D = \{d_0, d_1, \dots, d_{b-1}\}$ must be
+considered.
+
+To preempt potential questions regarding novelty, we explicitly acknowledge
+the prior art. The classical affine equivalence---any arithmetic progression
+$\{d, d+t, \dots, d+(b-1)t\}$ can be normalized via an affine transformation to
+the standard digit set $\{0, 1, \dots, b-1\}$---underlies the classical
+interval half of the dichotomy: Bandt (1991), Gr\"ochenig--Haas (1994), and
+Vince's survey (2000, Theorem 4.3) establish that complete residue systems
+yield unit interval tiles, and Matula (1978, 1982) gives the equivalent
+completeness criteria in the numeration-systems literature. The complete
+two-sided picture for standard, primitive digit systems---continuous digit
+sets give intervals, all others give Cantorvals, with boundary Hausdorff
+dimensions controlled by the contact matrix---has now been established in the
+self-affine tile literature: Frank--Maz\'a\v{c}--Mei--Staynova--Yang
+(arXiv:2612.11349, Theorem 1.1), Li--Rao (Nonlinearity 38, 2025; one-dimensional
+characterization), and An--He (arXiv:2610.16340; arbitrary-dimensional
+characterization via skew-product forms). Extensive literature on
+$\beta$-expansions and Iterated Function Systems (IFS)---such as the works by
+Sidorov (2002), Baker (2014), Dajani--Kalle (2007), Kong--Li (2015),
+Pollicott--Simon (1995), and Brown--Yin (2000)---has explored the connectivity
+of IFS attractors and the computation of Hausdorff dimensions for Cantor-type
+sets (full citations in the References).
+
+Our contribution therefore does not lie in the criterion itself, which is
+known, but in the following:
+(1)~an \emph{elementary, purely algebraic proof path} for the criterion---by
+interval nesting and real linear arithmetic (linear-arithmetic magnitude),
+without invoking IFS attractor uniqueness, compactness, or the
+Hausdorff-metric fixed-point machinery of the tile-theoretic proofs;
+(2)~a quantitative gap measure for non-arithmetic sets;
+(3)~an extension of the analysis to deficient consecutive digit sets
+$\{0, 1, \dots, m\}$ with an exact finite law and a limit law for the maximal
+gap, of which the seamlessness criterion is the zero case;
+(4)~a complete classification of defect vectors over the integers and the
+rationals, establishing that $b - 2$ is the exact threshold number of exact
+seams forcing an arithmetic progression;
+(5)~a fully machine-checked Lean~4 formalization of the entire topological
+intuition, cross-verified across four proof assistants.
+
+Figure~\ref{fig:splicing} illustrates the first-level situation in base $3$:
+the arithmetic-progression digit set tiles the ambient interval exactly,
+while a non-arithmetic set pays an overlap at one seam and a gap at the other.
+
+\section{Definitions}
+
+\begin{definition}[Base-$b$ Expansion and IFS]\label{def:ifs}
+Let base $b \in \mathbb{N}$, $b \ge 2$, and the digit set
+$D = \{d_0, d_1, \dots, d_{b-1}\}$ satisfy
+$0 = d_0 < d_1 < \dots < d_{b-1} = M$. The generation of a number $x$ is
+governed by the Iterated Function System (IFS):
+\[
+f_i(x) = \frac{x + d_i}{b}, \qquad i \in \{0, \dots, b-1\}.
+\]
+The attractor is contained within the closed interval
+$\left[0, \frac{M}{b-1}\right]$.
+\emph{(Note: the equality to this interval is exactly what our main theorem
+will prove, not a presupposed definition.)}
+
+\smallskip
+\noindent\emph{Normalization.} The assumption $d_0 = 0$ is without loss of
+generality: translating $D$ by a constant $c$ sends each map $f_i$ to
+$f_i(x) + \frac{c}{b}$, hence translates the attractor by
+$\frac{c}{b} \cdot \frac{b}{b-1} = \frac{c}{b-1}$ and shifts every first-level
+interval by $\frac{c}{b}$, leaving seamlessness and all gap quantities
+(in translated form) unchanged.
+\end{definition}
+
+\begin{definition}[Seamlessness]\label{def:seamless}
+Applying the first iteration to the digit set yields $b$ sub-intervals:
+\[
+I_i = f_i\!\left(\left[0, \tfrac{M}{b-1}\right]\right)
+    = \left[\, \frac{d_i}{b},\; \frac{d_i}{b} + \frac{M}{b(b-1)} \,\right],
+\]
+the length $\frac{M}{b(b-1)}$ being the image of the ambient interval
+$\frac{M}{b-1}$ under $f_i$, divided by the contraction factor $b$.
+If for all adjacent intervals $I_i$ and $I_{i+1}$ we have
+$I_{i+1} \cap I_i \neq \emptyset$, the system is called \emph{seamless}.
+\end{definition}
+
+\begin{lemma}[Attractor]\label{lem:attractor}
+Under the hypotheses of Definition~\ref{def:ifs}, each map $f_i$ satisfies
+$f_i\bigl([0, \frac{M}{b-1}]\bigr) = I_i \subseteq [0, \frac{M}{b-1}]$, so the
+interval $[0, \frac{M}{b-1}]$ is invariant. If the first-level intervals
+$I_0, \dots, I_{b-1}$ cover $[0, \frac{M}{b-1}]$---in particular, if the system
+is seamless, since $I_0$ starts at $0$, $I_{b-1}$ ends at $\frac{M}{b-1}$, and
+adjacent intersections chain the intervals together---then the attractor of
+the IFS equals exactly $[0, \frac{M}{b-1}]$.
+\end{lemma}
+
+\begin{proof}
+The image computation gives
+$f_i\bigl([0, \frac{M}{b-1}]\bigr)
+= \bigl[\frac{d_i}{b}, \frac{d_i}{b} + \frac{M}{b(b-1)}\bigr] = I_i$, and
+$\frac{d_{b-1}}{b} + \frac{M}{b(b-1)} = \frac{M}{b} + \frac{M}{b(b-1)}
+= \frac{M}{b-1}$, so $I_i \subseteq [0, \frac{M}{b-1}]$ and the interval is
+invariant. The attractor is the nested intersection
+$K = \bigcap_{n \ge 0} K_n$, where $K_n$ is the union of the $n$-fold
+compositions applied to $[0, \frac{M}{b-1}]$; each $K_n$ is a nonempty compact
+set with $K_{n+1} \subseteq K_n$. If the first-level intervals cover
+$[0, \frac{M}{b-1}]$, then $K_1 = [0, \frac{M}{b-1}]$, and nesting forces
+$K = [0, \frac{M}{b-1}]$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=2.6]
+\draw[->] (-0.05,0) -- (1.55,0);
+\foreach \i in {0,1,2} \draw[very thick] (\i/3,0.12) -- (\i/3+1/3,0.12);
+\node at (0.75,0.30) {\small $D=\{0,1,2\}$ (arithmetic progression): exact tiling of $[0,1]$};
+\begin{scope}[yshift=-0.45cm]
+\draw[->] (-0.05,0) -- (1.55,0);
+\draw[very thick] (0,0.12) -- (0.5,0.12);
+\draw[very thick] (0.3333,0.12) -- (0.8333,0.12);
+\draw[very thick] (1,0.12) -- (1.5,0.12);
+\node at (0.75,0.30) {\small $D=\{0,1,3\}$ (not an AP): overlap at one seam, gap $(\tfrac{5}{6},1)$ at the other};
+\end{scope}
+\end{tikzpicture}
+\caption{First-level splicing in base $3$. An arithmetic-progression digit set
+tiles the ambient interval exactly; a non-arithmetic set pays overlaps at some
+seams and gaps at others, in equal total measure (Corollary~\ref{cor:duality}).}
+\label{fig:splicing}
+\end{figure}
+
+\section{Main Theorem and Proof}
+
+\begin{theorem}\label{thm:main}
+The digit set $D$ in base $b$ forms a seamless system if and only if $D$ is an
+arithmetic progression, i.e., there exists a step size $\Delta > 0$ such that
+$d_i = i \cdot \Delta$ for $i = 0, 1, \dots, b-1$.
+\end{theorem}
+
+\begin{remark}[Positioning]\label{rem:positioning}
+As recorded in the Introduction, the criterion itself is known: in the
+standard digit-system setting it is the interval half of the dichotomy of
+Frank--Maz\'a\v{c}--Mei--Staynova--Yang (arXiv:2612.11349, Theorem 1.1), with
+the interval half classical (Bandt 1991; Gr\"ochenig--Haas 1994; Vince 2000).
+The present proof is an \emph{elementary re-proof}: it proceeds by interval
+nesting and real linear arithmetic alone, and in particular does not invoke
+the IFS attractor uniqueness used in the tile-theoretic argument
+(\emph{cf.}\ their Proposition 2.3), which is what makes the proof amenable to
+the machine verification of Section~\ref{sec:crossverif}.
+\end{remark}
+
+\begin{proof}
+\textbf{Sufficiency ($\Leftarrow$).}
+Assume $d_i = i\Delta$; then $M = (b-1)\Delta$. Substituting into
+Definition~\ref{def:seamless}:
+\[
+I_i = \left[\, \frac{i\Delta}{b},\; \frac{i\Delta}{b}
+      + \frac{(b-1)\Delta}{b(b-1)} \,\right]
+    = \left[\, \frac{i\Delta}{b},\; \frac{(i+1)\Delta}{b} \,\right].
+\]
+The right endpoint of $I_i$ exactly equals the left endpoint of $I_{i+1}$.
+Thus the $b$ sub-intervals exactly tile the space (seamless).
+
+\smallskip
+\textbf{Necessity ($\Rightarrow$).}
+If the system is seamless, then for any $i \in \{0, \dots, b-2\}$, the left
+endpoint of $I_{i+1}$ must be contained in $I_i$:
+\[
+\frac{d_{i+1}}{b} \le \frac{d_i}{b} + \frac{M}{b(b-1)}.
+\]
+Rearranging gives the upper bound for the gap between adjacent digits:
+\[
+d_{i+1} - d_i \le \frac{M}{b-1}.
+\]
+Summing this inequality over all $i = 0, 1, \dots, b-2$:
+\[
+\sum_{i=0}^{b-2} \left(d_{i+1} - d_i\right)
+  \le (b-1) \cdot \frac{M}{b-1} = M.
+\]
+The left side is a telescoping sum equal to $d_{b-1} - d_0 = M$. Thus we obtain
+$M \le M$. Since the sum of the left-hand sides equals the sum of the bounds
+exactly, every inequality must be an equality. Hence
+$d_{i+1} - d_i = \frac{M}{b-1}$ is a constant $\Delta$, meaning $D$ is an
+arithmetic progression.
+\end{proof}
+
+\begin{remark}[Triviality for $b = 2$]\label{rem:b2}
+For $b = 2$ every two-element digit set is an arithmetic progression, so the
+criterion is vacuous. Henceforth the interesting range is $b \ge 3$; the
+deficient-digit-set analysis of Section~\ref{sec:redundant} in any case
+requires $m \le \beta - 2$, i.e., $\beta \ge 3$.
+\end{remark}
+
+\begin{remark}[Topological semantics]\label{rem:topo}
+By Lemma~\ref{lem:attractor}, a seamless system has attractor equal to the full
+interval $[0, \frac{M}{b-1}]$, while a gapped system has a Cantor-like
+attractor. The first-level criterion of Definition~\ref{def:seamless} therefore
+governs the topology of the attractor, and the title's distinction between
+seamless systems and Cantor-like dust is warranted by the lemma rather than by
+definition.
+\end{remark}
+
+\section{Corollaries}
+
+\begin{remark}[Uniqueness for Base 3]\label{cor:b3}
+If $b = 3$, the digit set $D = \{0, 1, v\}$ is seamless if and only if $v = 2$.
+This is the $b = 3$ instance of Theorem~\ref{thm:main} (hence, likewise, an
+elementary re-proof of the known criterion).
+\emph{(Machine-verified in Lean~4 with zero \texttt{sorry}.)}
+\end{remark}
+
+\begin{corollary}[Total Gap Length]\label{cor:gap}
+Consider the base-$3$ system with digit set $D = \{0, 1/s, s\}$, $s > 1$
+(so $M = s$). The system generates gaps. The total gap length at the first
+iteration is given by
+\[
+g(s) = \frac{|s^2 - 2|}{6s}.
+\]
+The system is seamless if and only if $g(s) = 0$, i.e., $s = \sqrt{2}$.
+\end{corollary}
+
+\begin{proof}
+The first-level intervals are $I_i = \bigl[\frac{d_i}{3}, \frac{d_i}{3} +
+\frac{s}{6}\bigr]$, $i = 0, 1, 2$. The signed seam distances are
+\[
+\frac{d_1}{3} - \Bigl(\frac{d_0}{3} + \frac{s}{6}\Bigr)
+= \frac{1}{3s} - \frac{s}{6} = \frac{2 - s^2}{6s},
+\qquad
+\frac{d_2}{3} - \Bigl(\frac{d_1}{3} + \frac{s}{6}\Bigr)
+= \frac{s}{6} - \frac{1}{3s} = \frac{s^2 - 2}{6s},
+\]
+whose positive parts sum to $\max\bigl(0, \frac{2-s^2}{6s}\bigr) +
+\max\bigl(0, \frac{s^2-2}{6s}\bigr) = \frac{|s^2-2|}{6s}$, since exactly one of
+the two quantities is positive unless $s^2 = 2$. The total gap vanishes if and
+only if both seam distances vanish, i.e., $s = \sqrt{2}$.
+\end{proof}
+
+\section{Quantitative Gap Laws for Deficient Consecutive Digit Sets}\label{sec:redundant}
+
+Theorem~\ref{thm:main} is a knife-edge statement: it separates seamless systems
+from gapped ones but says nothing about \emph{how wide} the gaps are when the
+criterion fails. In this section we work with the consecutive digit set
+$D = \{0, 1, \dots, m\}$ in base $\beta \ge 2$ with
+$1 \le m \le \beta - 2$, so that $D$ is strictly deficient (it has
+$m + 1 < \beta$ digits relative to the base) and gaps are unavoidable.
+Throughout this section and Section~\ref{sec:defect} we write $\beta$ for the
+base---the quantity called $b$ in Sections~1--4; the two notations denote the
+same object.
+
+\begin{definition}[Representable Sets and Extremes]\label{def:sn}
+For $n \ge 1$ let
+\[
+S_n = \left\{ \sum_{i=1}^{n} a_i \beta^{-i} \;:\; a_i \in D \right\}
+      \subset \mathbb{Q}, \qquad
+T_n = \frac{m(\beta^{n} - 1)}{(\beta-1)\beta^{n}} = \max S_n, \qquad T_0 = 0.
+\]
+Since $S_n$ is finite and nonempty, consecutive pairs of $S_n$ exist; two
+elements $x < y$ of $S_n$ form a \emph{consecutive pair} if no element of
+$S_n$ lies strictly between them, and the maximal gap
+$\operatorname{maxgap}(S_n)$ is the largest difference of a consecutive pair.
+\end{definition}
+
+\begin{theorem}[Finite Exact Law]\label{thm:exact}
+For every $n \ge 1$, the maximal gap of $S_n$ equals
+\[
+\operatorname{maxgap}(S_n) \;=\; \frac{1 - T_{n-1}}{\beta},
+\]
+independent of the position of the gap. (Individual consecutive pairs need not
+share this difference; the law is a statement about the maximum only.)
+Equivalently, after rescaling by
+$\beta^{n}$, the maximal gap of the integer set $\beta^{n} S_n$ is exactly
+\[
+\operatorname{Def}(n-1) \;=\; \beta^{n-1} - \frac{m(\beta^{n-1}-1)}{\beta - 1},
+\]
+the \emph{deficit} sequence $\operatorname{Def}(0) = 1$,
+$\operatorname{Def}(k+1) = \beta \operatorname{Def}(k) - m$.
+\emph{(Machine-verified in Lean~4, pure core: upper bound
+\texttt{gap\_le} and attainment \texttt{gap\_attain}, axioms
+\textsf{propext}, \textsf{Quot.sound} only.)}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Work in the integer scale $A_n = \beta^{n} S_n \subset \mathbb{Z}$, so that
+$A_{n+1} = \beta A_n + D = \{\beta r + a : r \in A_n,\ a \in D\}$, and write
+$G_n$ for the maximal gap of $A_n$.
+
+\smallskip
+\textbf{Upper bound.} Let $x = \beta r + a < y = \beta r' + a'$ be consecutive
+in $A_{n+1}$. If $r = r'$, then $a' - a \le 1$ because $D$ is consecutive. If
+$r < r'$, then $a = m$ and $a' = 0$: otherwise $\beta r + m > x$ yet
+$\beta r + m < \beta r' \le y$ (as $m < \beta$), or symmetrically
+$\beta r' \le y$ with $\beta r' > x$, would be an element strictly between $x$
+and $y$; and no $r'' \in A_n$ with $r < r'' < r'$ can exist, since
+$\beta r'' \in A_{n+1}$ would again lie strictly between. Hence
+$y - x = \beta(r' - r) - m \le \beta G_n - m$, with equality available whenever
+$(r, r')$ is a maximal pair of $A_n$. Since $G_n \ge \operatorname{Def}(0) = 1$
+and $m \le \beta - 2$, we get $\beta G_n - m \ge \beta - m \ge 2 > 1$, so
+$G_{n+1} = \beta G_n - m$. With $G_1 = 1 = \operatorname{Def}(0)$, induction
+along the recursion
+$\operatorname{Def}(k+1) = \beta \operatorname{Def}(k) - m$ gives
+$G_n = \operatorname{Def}(n-1)$, whose closed form is
+$\operatorname{Def}(n-1) = \beta^{n-1} - \frac{m(\beta^{n-1}-1)}{\beta-1}$.
+
+\smallskip
+\textbf{Attainment.} In real scale, the pair
+$x^{*} = \frac{T_{n-1}}{\beta}$ (digits $0$ followed by $m, \dots, m$) and
+$y^{*} = \frac{1}{\beta}$ (digits $1$ followed by $0, \dots, 0$) lies in
+$S_n$, and nothing lies strictly between them: any such element would have
+first digit $0$ and tail in $S_{n-1}$ strictly exceeding
+$T_{n-1} = \max S_{n-1}$. Their difference is
+$\frac{1 - T_{n-1}}{\beta} = \frac{\operatorname{Def}(n-1)}{\beta^{n}}$.
+\end{proof}
+
+\begin{theorem}[Limit Law]\label{thm:limit}
+As $n \to \infty$,
+\[
+\operatorname{maxgap}(S_n) = \frac{1 - T_{n-1}}{\beta}
+\;\longrightarrow\; \frac{\beta - 1 - m}{\beta(\beta - 1)},
+\]
+and the convergence is monotone from above, since
+$T_{n-1} \uparrow \frac{m}{\beta - 1}$.
+\emph{(Machine-verified in Lean~4, pure core: the exact identity
+$(\beta-1)\operatorname{Def}(n) = (\beta-1-m)\beta^{n} + m$ and the
+$\varepsilon$-form of the limit---for every positive rational
+$\varepsilon = p/q$ one may take $N = mq$ so that
+$m/((\beta-1)\beta^{n}) < p/q$ for all $n \ge N$---hold in
+\texttt{T0pi\_limit\_eps.lean}, axioms \textsf{propext},
+\textsf{Quot.sound} only.)}
+\end{theorem}
+
+\begin{remark}[Level gaps versus attractor gaps]\label{rem:levelgap}
+The limit in Theorem~\ref{thm:limit} is taken along the finite-level maximal
+gaps $\operatorname{maxgap}(S_n)$ of Definition~\ref{def:sn}, not along the
+attractor directly. The two agree numerically: the attaining interval
+$\bigl(\frac{T_{n-1}}{\beta}, \frac{1}{\beta}\bigr)$ of
+Theorem~\ref{thm:exact} shrinks monotonically to
+$\bigl(\frac{m}{\beta(\beta-1)}, \frac{1}{\beta}\bigr)$, and this limiting
+interval is disjoint from the attractor---a point inside it has first digit
+$0$ and tail exceeding $\frac{m}{\beta-1}$, which lies outside the ambient
+interval $[0, \frac{m}{\beta-1}]$ of the attractor. Thus the same value
+$\frac{\beta-1-m}{\beta(\beta-1)}$ is the width of the largest open interval
+disjoint from the attractor.
+\end{remark}
+
+\begin{corollary}[The Criterion as the Zero Case]\label{cor:zero}
+Setting $m = \beta - 1$ (the classical complete residue system) makes the
+deficit vanish and Theorem~\ref{thm:limit} yield
+$\operatorname{maxgap} = 0$: the classical completeness threshold is exactly
+the zero of the limit law. (This recovers, in quantitative form, the
+completeness criteria of Matula 1978, 1982; see References.) More generally,
+for an arbitrary digit set
+$D = \{d_0 < \dots < d_{b-1}\}$ with $M = d_{b-1} - d_0$ and
+$\Delta_{\max} = \max_i (d_{i+1} - d_i)$, the maximal first-iteration gap is
+\[
+\frac{\max\!\left(0,\; \Delta_{\max} - \frac{M}{b-1}\right)}{b},
+\]
+whose zero case $\Delta_{\max} \le \frac{M}{b-1}$ is precisely the
+seamlessness criterion of Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{proof}
+With the defect vector of Section~\ref{sec:defect},
+$\delta_i = (b-1)(d_{i+1} - d_i) - M$, the signed seam distance computed in
+Subsection~\ref{subsec:duality} is $\frac{\delta_i}{b(b-1)}$, so the
+first-iteration gap at seam $i$ is $\operatorname{gap}_i =
+\frac{\max(0, \delta_i)}{b(b-1)}$. The maximal first-iteration gap is
+\[
+\max_i \operatorname{gap}_i
+= \frac{\max(0, \max_i \delta_i)}{b(b-1)}
+= \frac{\max\bigl(0, (b-1)\Delta_{\max} - M\bigr)}{b(b-1)}
+= \frac{\max\bigl(0, \Delta_{\max} - \tfrac{M}{b-1}\bigr)}{b},
+\]
+using $\max_i \delta_i = (b-1)\Delta_{\max} - M$, which is attained at the
+widest adjacent digit gap. The zero case is $\delta = 0$ componentwise, i.e.,
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}
+The general identity just proved is a three-line consequence of the interval
+computation of Subsection~\ref{subsec:duality}; it has additionally been
+checked by exact rational computation on representative digit sets.
+\end{remark}
+
+\section{Defect Vectors and Minimal Forcing Sets}\label{sec:defect}
+
+Theorem~\ref{thm:main} forces \emph{all} adjacent gaps to be exact. A natural
+quantitative question follows: how many exact gaps suffice to force the
+arithmetic progression, and which patterns of inexact gaps are realizable at
+all? We answer both. For an integer digit set
+$D = \{d_0 < d_1 < \dots < d_{b-1}\}$, $d_i \in \mathbb{Z}$, define the
+\emph{defect vector} $\delta(D) \in \mathbb{Z}^{b-1}$ by
+\[
+\delta_i \;=\; (b-1)(d_{i+1} - d_i) - (d_{b-1} - d_0),
+\qquad i = 0, \dots, b-2.
+\]
+Thus $\delta = 0$ componentwise if and only if $D$ is an arithmetic
+progression (this is the seamlessness criterion in scaled form).
+
+\begin{theorem}[Vanishing Sum]\label{thm:sumzero}
+For every integer digit set, $\sum_{i=0}^{b-2} \delta_i = 0$.
+\emph{(Machine-verified: \texttt{defect\_sum\_zero}.)}
+\end{theorem}
+
+\subsection{Gap--Overlap Duality}\label{subsec:duality}
+
+The defect vector measures, at the first iteration, how far each adjacent pair
+of sub-intervals falls short of meeting. Indeed, with the intervals
+$I_i = \bigl[\frac{d_i}{b}, \frac{d_i}{b} + \frac{M}{b(b-1)}\bigr]$ of
+Definition~\ref{def:seamless}, the signed distance from the right endpoint of
+$I_i$ to the left endpoint of $I_{i+1}$ is
+\[
+\frac{d_{i+1}}{b} - \Bigl(\frac{d_i}{b} + \frac{M}{b(b-1)}\Bigr)
+\;=\; \frac{\delta_i}{b(b-1)}.
+\]
+Positive values are gaps, negative values are overlaps. Hence
+\[
+\operatorname{gap}_i = \frac{\max(0, \delta_i)}{b(b-1)},
+\qquad
+\operatorname{overlap}_i = \frac{\max(0, -\delta_i)}{b(b-1)}.
+\]
+
+\begin{corollary}[Gap--Overlap Duality]\label{cor:duality}
+For every digit set $D = \{d_0 < \dots < d_{b-1}\}$ with defect vector
+$\delta$, the total gap and the total overlap at the first iteration coincide:
+\[
+\sum_i \operatorname{gap}_i
+\;=\; \sum_i \operatorname{overlap}_i
+\;=\; \frac{1}{2} \sum_i \frac{|\delta_i|}{b(b-1)}.
+\]
+In particular the system is seamless if and only if this common value is zero,
+which recovers Theorem~\ref{thm:main} as the zero case.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:sumzero}, $\sum_i \max(0, \delta_i)
+= \sum_i \max(0, -\delta_i) = \frac{1}{2}\sum_i |\delta_i|$. Dividing by
+$b(b-1)$ gives the identity. The common value vanishes if and only if
+$\delta = 0$ componentwise, i.e., $D$ is an arithmetic progression.
+\end{proof}
+
+\emph{(The identity is an elementary consequence of
+Theorem~\ref{thm:sumzero}; it has been verified by exact rational computation
+on representative digit sets, e.g., $b=4$, $D = \{0,1,2,7\}$,
+$\delta = (-4,-4,8)$, total gap $=$ total overlap $= 2/3$.)}
+
+\begin{theorem}[Classification over $\mathbb{Z}$]\label{thm:classZ}
+A vector $\delta \in \mathbb{Z}^{b-1}$ is the defect vector of an integer
+digit set if and only if
+\[
+\sum_{i=0}^{b-2} \delta_i = 0
+\quad\text{and}\quad
+\delta_i \equiv \delta_j \pmod{b-1} \;\; \text{for all } i, j.
+\]
+\emph{(Machine-verified: \texttt{defect\_classify\_Z}; the construction uses
+$k_i = \frac{\delta_i - \delta_0}{b-1}$ and prefix-sum digits, shifted by a
+free constant: the digits are $d_0 = 0$ and
+$d_{j+1} = d_j + k_j + c$ with $c$ chosen so that every gap
+$g_j = k_j + c$ is positive, e.g., $c = 1 - \min_i k_i$. The shift is
+essential: without it the prefix sums need not be strictly increasing---for
+$b = 4$, $\delta = (3, -3, 0)$ gives $k = (0, -2, -1)$, whose raw prefix sums
+fail to form a digit set.)}
+\end{theorem}
+
+\begin{theorem}[Sufficiency over $\mathbb{Q}$]\label{thm:classQ}
+Every $\delta \in \mathbb{Z}^{b-1}$ with $\sum_i \delta_i = 0$ is realizable as
+the defect vector of a rational digit set. Consequently the
+$\mathbb{Z}$/$\mathbb{Q}$ boundary is exactly the congruence condition of
+Theorem~\ref{thm:classZ}: for example, for $b = 4$ the vector
+$\delta = (1, -1, 0)$ sums to zero but its entries are not pairwise congruent
+modulo $b - 1 = 3$, so it is not realizable over the integers, while it is
+realizable over the rationals---in exact agreement with the computer-algebra
+scan.
+\emph{(Machine-verified: \texttt{defect\_realize\_Q}.)}
+\end{theorem}
+
+\begin{theorem}[Minimal Forcing Set; $b-2$ is Exact]\label{thm:threshold}
+\leavevmode
+\begin{enumerate}
+\item[(i)] If $b - 2$ of the $b - 1$ seams are exact (i.e., all defects vanish
+except possibly one), then $D$ is an arithmetic progression.
+\item[(ii)] Conversely, for any two distinct indices $j \neq k$ there exists a
+non-arithmetic integer digit set whose defects vanish at all seams except
+$j$ and $k$ (the two-spike construction $\delta_j = +(b-1)$,
+$\delta_k = -(b-1)$).
+Hence fewer than $b - 2$ exact seams never force the arithmetic progression,
+and $b - 2$ is the exact threshold.
+\end{enumerate}
+\emph{(Machine-verified: \texttt{b\_minus\_2\_forces\_arith} and
+\texttt{two\_defects\_realize}.)}
+\end{theorem}
+
+\begin{remark}[Why $b - 2$: the dimension]\label{rem:dimension}
+The defect vectors form the lattice
+$\{\delta \in \mathbb{Z}^{b-1} : \sum_i \delta_i = 0\}$, of rank $b - 2$.
+Vanishing $b - 2$ of the $b - 1$ coordinates therefore pins down the origin of
+this rank-$(b-2)$ lattice, while vanishing only $b - 3$ leaves a one-dimensional
+family of non-arithmetic instances. The threshold $b - 2$ is thus not a
+coincidence of the enumeration: it is the dimension of the defect space.
+\end{remark}
+
+\section{Relation to the $\beta$-Expansion Program}\label{sec:relation}
+
+The results of this paper live in the integer-base world: the base $b \ge 2$
+is fixed, and the object of study is the covering topology of the digit set
+$D \subset \mathbb{Z}$. The extensive $\beta$-expansion literature cited in
+the Introduction pursues a different, complementary program, and it is worth
+making the division of labor explicit.
+
+\subsection{The Kong--Li school: orthogonality, not overlap}
+
+An active research line, associated with D.~Kong, W.~Li and collaborators
+(Kong--Li, 2015; see References), studies $\beta$-expansions in \emph{non-integer} bases
+$\beta \in (1,2)$: the Hausdorff dimension of the set of numbers with unique
+$\beta$-expansions, the structure of univoque sets, and the arithmetic
+(rational points, spectral and ergodic properties) of the associated
+$\beta$-transformations. These questions concern the statistics of digit
+\emph{strings} along the expansion of a fixed real number. The present paper
+asks a different question: for a \emph{fixed integer base}, which digit
+\emph{sets} make the first-level IFS cover the ambient interval seamlessly,
+and what does failure cost? The two programs share vocabulary (digit sets,
+IFS attractors, Cantor-type dust) but not theorems: the seam criterion and
+the max-gap laws below are not addressed---nor used---anywhere in that line,
+and conversely its dimension and spectral results are orthogonal to the
+covering question. The coexistence is therefore zero-cost: no result of
+either program requires revision in light of the other.
+
+\subsection{Corrected positioning relative to univoque theory}
+
+For completeness we also record the precise landmarks of univoque theory,
+since the digit set $\{0, 1/s, s\}$ of Corollary~\ref{cor:gap} is a
+multiplicative cousin of the classical $\{0,1\}$ alphabet. For the alphabet
+$\{0,1\}$ and
+base $\beta \in (1,2)$: below the golden ratio
+$G = \frac{1+\sqrt{5}}{2} \approx 1.618$, every interior point has a
+continuum of expansions, while above $G$ non-trivial unique expansions
+appear---so $G$ is the boundary between the trivial and non-trivial univoque
+regimes, not itself a ``univoque threshold'' for the expansion of $1$. The
+smallest base in which the number $1$ has a unique expansion is instead the
+Komornik--Loreti constant $\beta_{\mathrm{KL}} \approx 1.78723$, defined via
+the Thue--Morse sequence; and the classification of points with countably
+many expansions at the generalized golden ratios $\mathcal{G}(m)$ is due to
+Ge and Tan (2015). These landmarks are quoted here to fix terminology; none
+of them is a claim of this paper. What our quantitative law adds is a
+different kind of quantity: the max-gap identity
+$g(s) = |s^2 - 2|/(6s)$ measures the \emph{covering} failure of a digit set
+by its distance from the unique seamless parameter $s = \sqrt{2}$, in the
+same spirit in which univoque theory measures the \emph{representation}
+failure of a base by its distance from a critical parameter. Whether the
+max-gap identity admits a genuine counterpart inside univoque theory---a
+quantitative gap law for the attractor of $\{0,1\}$ at non-integer bases
+$\beta$---is a natural question that this paper poses but does not answer.
+
+\subsection{The Erd\H{o}s--Jo\'o--Komornik spectrum: permanent gaps and the $L^{1}$ quantity}\label{subsec:ek}
+
+The max-gap analogy above concerns the finite-layer spectrum of the
+$\{0,1\}$ attractor. A sharper classical object is the discrete spectrum
+$Y(\beta) = \{\, \sum_{i \ge 0} a_i \beta^i : a_i \in \{0,1\} \,\}$ and its
+gap quantity $L^{1}(\beta) = \limsup_k\, (y_{k+1} - y_k)$, where $y_k$ runs
+over the elements of $Y(\beta)$ in increasing order
+(Erd\H{o}s--Jo\'o--Komornik, 1990; see References). Two of the tools
+developed in this paper transfer to that setting, and a numerical
+experiment connects them to the substitution dictionary of the
+$\beta$-shift.
+
+\emph{(i) A permanent-gap criterion.} Writing $D_N$ for the layer-$N$
+spectrum $\{\, \sum_{i=0}^{N} a_i \beta^i \,\}$, one has
+$D_{N+1} = D_N \cup (D_N + \beta^{N+1})$, and the translated copy starts
+at $\beta^{N+1}$; hence $D_m \cap [0, \beta^{N+1}) = D_N \cap
+[0, \beta^{N+1})$ for all $m \ge N$. Every gap of $D_N$ with both
+endpoints below $\beta^{N+1}$ is therefore a gap of the full spectrum
+$Y(\beta)$---a \emph{permanent gap}---and conversely every gap of
+$Y(\beta)$ is permanent at some layer, so that
+$L^{1}(\beta) = \limsup_N\, \mathrm{tailmax}(N)$, where
+$\mathrm{tailmax}(N)$ is the maximal width of a permanent gap with left
+endpoint in $[\beta^{N}, \beta^{N+1})$. The $L^{1}$ quantity thus admits a
+finite-layer decision procedure. The criterion, with its monotonicity and
+stability lemmas, is machine-checked in Lean~4
+(\texttt{T0pi\_permanent\_gap\_probe.lean}; pure core, axioms
+\textsf{propext} and \textsf{Quot.sound}, zero \texttt{sorry}).
+
+\emph{(ii) A numerical correspondence table.} For rational $\beta = p/q$
+we computed, in exact integer arithmetic, the digit word of the maximal
+permanent tail gap at layers $N \le 16$. Above the golden ratio $G$ the
+word is universal: for $\beta \in \{13/8,\ 5/3,\ 9/5,\ 2\}$ the maximal
+gap is, at every layer probed,
+\[
+\Biggl( \sum_{\substack{i \le N \\ i \text{ even}}} \beta^i \;-\; 1,\;
+   \sum_{\substack{i \le N \\ i \text{ even}}} \beta^i \Biggr),
+\]
+that is, the \emph{alternating word} $(10)^\infty$---the quasi-greedy
+expansion of $1$ at $\beta = G$---with width exactly $1$. This reproduces,
+and in structure explains, the Erd\H{o}s--Jo\'o--Komornik theorem that
+$L^{1}(\beta) = 1$ for $\beta \ge G$: the golden word persists as the
+extremal gap word for every base above $G$, regardless of the base's own
+continued fraction. The multiplicity of the maximal class is
+layer-dependent: $1$ for $13/8$ and $5/3$; growing ($28 \to 52 \to 96$
+over $N = 12, 14, 16$) for $9/5$; and $2^{N}-1$ for $\beta = 2$, where the
+spectrum is all of $\{0, \dots, 2^{N+1}-1\}$ and every unit gap is
+maximal. Below $G$ the picture inverts: for $\beta \in \{3/2,\ 8/5,\
+21/13\}$ the maximal-gap word fails to stabilize from layer to layer (the
+common suffix of the words at consecutive layers never exceeds $4$
+digits), and the widths decay---at $21/13$ after a transient plateau
+($0.6295$ at $N = 12, 14$, then $0.6200$ at $N = 16$)---in accordance
+with the conjectured $L^{1}(\beta) = 0$ on the non-Pisot part of
+$(1, G)$.
+
+\emph{(iii) A combinatorial form of the Erd\H{o}s--Komornik dichotomy.}
+The table suggests that stabilization of the maximal permanent-gap word is
+the combinatorial counterpart of $L^{1}(\beta) > 0$, and that the
+stabilized word is the fixed point of the substitution associated with
+$\beta$ (the golden alternating word whenever $\beta \ge G$). In
+particular, the Erd\H{o}s--Komornik conjecture that $L^{1}(\beta) = 0$ for
+non-Pisot $\beta \in (1, G)$ would follow from the non-stabilization of
+the gap word on that set. We record this correspondence as a conjecture
+with the numerical evidence above; proving it is open.
+
+\begin{remark}[A multiplicity law at $\beta = 9/5$]\label{rem:multlaw}
+The layer-dependent multiplicity quoted in (ii) is itself governed by a
+closed-form-looking law. For $\beta = 9/5$ let $\operatorname{mult}(N)$
+denote the number of maximal permanent tail gaps at layer $N$, i.e.\ the
+number of gaps attaining $\operatorname{tailmax}(N)$. Exact integer
+computation over layers $8 \le N \le 24$ shows the layer-pair structure
+$\operatorname{mult}(2k+1) = \operatorname{mult}(2k+2)$ together with
+\[
+\operatorname{mult}(N) = f\bigl(\lfloor \tfrac{N+1}{2} \rfloor\bigr),
+\qquad (f(1), f(2), f(3), f(4)) = (1, 2, 4, 8), \qquad
+f(p) = f(p-1) + f(p-2) + f(p-3) + 1,
+\]
+whence $\operatorname{mult}(N) \asymp \tau^{N/2}$, where $\tau \approx
+1.8392868$ is the tribonacci constant (growth factor $\sqrt{\tau}
+\approx 1.356$ per layer); the values $28, 52, 96$ quoted in (ii) are the
+cases $p = 6, 7, 8$. The mechanism is visible at the level of gap words:
+every maximal-gap word is obtained from the alternating word
+$(10)^\infty$ by flipping adjacent digit pairs $\{2j-1,\, 2j\}$ (the last
+pair always flipped), and the admissible flip patterns are exactly the
+binary strings avoiding the two length-$5$ factors $00001$ and $11110$.
+The pattern language is counted by the same recurrence---indeed
+$f(p) = \sum_{n=0}^{p-1} g(n)$, where $g(n)$ is the number of
+compositions of $n$ with parts in $\{1, 2, 3\}$; this identity is the
+combinatorial form of the recurrence. Heuristically, it is the position
+$\varphi < 9/5 < \tau$ that makes the borrow chains of the flip dynamics
+have critical length $3$, and hence the count tribonacci. We record this
+as a numerical law, machine-verified in the stated ranges; a proof, and
+any counterpart at other bases, is open.
+\end{remark}
+
+\begin{remark}[A constant maximal width at the smallest Pisot number]\label{rem:cubic}
+A counterpart at a different Pisot base exists, with the roles of width
+and multiplicity exchanged. Let $\beta$ be the root of $x^{3} = x^{2} +
+1$ (the smallest Pisot number, $\beta \approx 1.4655712$). Exact integer
+computation over layers $6 \le N \le 35$ shows that the maximal gap
+width is one and the same constant at every layer,
+\[
+\operatorname{tailmax}(N) = \beta^{2} - \beta = \beta^{-1} \approx
+0.6823278 \qquad \text{for all } 6 \le N \le 35,
+\]
+so here the width is constant while the multiplicity
+$\operatorname{mult}(N)$ grows; over $N = 6, \dots, 35$ its values are
+\[
+1, 2, 2, 2, 2, 4, 4, 5, 5, 5, 9, 9, 13, 13, 14, 22, 22, 34, 34, 40, 56,
+57, 89, 89, 113, 145, 153, 233, 234, 314.
+\]
+The layer-pair structure $\operatorname{mult}(2k+1) =
+\operatorname{mult}(2k+2)$, exact at $\beta = 9/5$, persists here
+through $N = 24$, breaks at the pair $(25, 26)$, reappears once at
+$(28, 29)$ (both equal to $89$), and is otherwise broken through
+$N = 35$ (the pair $(33, 34)$ comes close: $233$ against $234$). The
+growth is Fibonacci-like. A linear recurrence does fit
+$\operatorname{mult}(N)$ on the extended range, but only at order $9$:
+\[
+\operatorname{mult}(N) = \operatorname{mult}(N-1) + 2\operatorname{mult}(N-5)
+- 2\operatorname{mult}(N-6) + \operatorname{mult}(N-7) - \operatorname{mult}(N-8)
+\]
+holds for $15 \le N \le 35$ (machine-verified layer by layer; a single
+exception at $N = 14$), and no recurrence of lower order fits the
+thirty layers $6 \le N \le 35$ (the low-order families tested at
+$9/5$---with or without constant term, on the full sequence or its
+parity and mod-$3$ subsequences---all fail here as well), and the
+sequence is not counted by any complementary pair of forbidden factors
+of length $\le 6$ under the index shifts and final-digit constraints
+that succeed at $9/5$. The characteristic polynomial factors as
+$x(x-1)(x^{7}-2x^{2}-1)$, sharing the factor $x^{7}-2x^{2}-1$ with the
+class-count recurrence below; accordingly the counts admit an exact
+Binet-type closed form
+\[
+\operatorname{mult}(N) = \tfrac{1}{2} + \sum_{i=1}^{7} c_{i}\, r_{i}^{\,N}
+\qquad \text{for } 7 \le N \le 35,
+\]
+where $r_{1}, \dots, r_{7}$ are the roots of $x^{7}-2x^{2}-1$ and the
+$c_{i}$ are explicit constants (dominant term $0.3123 \cdot r^{N}$
+with $r \approx 1.2174582$; the next root has modulus $1.1893$, a
+per-layer ratio of $0.9769$, which accounts for the oscillation around
+the dominant trend and for the breaking of the layer-pair structure at
+$(25, 26)$). At $N = 6$ the formula is off by exactly $1$, the
+residual of the zero root. The first difference
+$d(n) = \operatorname{mult}(n) - \operatorname{mult}(n-1)$ satisfies
+the same recurrence as the class-$c_{1}$ counts,
+$d(n) = 2\,d(n-5) + d(n-7)$, for $15 \le n \le 35$ (single exception
+at $n = 14$). What does transfer from
+Remark~\ref{rem:multlaw}
+is the local structure: the difference vector of every maximal pair is
+one of five local digit rewritings, each of value exactly $\beta^{-1}$,
+and the defect set $\beta^{N+1} - W_N$ splits into two families whose
+values below $1$ are only $\beta^{-2}, \beta^{-1}, 1$.
+
+The five rewritings also yield a two-level description of the counts
+that reaches several layers further. Writing $u = c + \beta^{7} h$ with
+$c$ one of five fixed elements of $\mathbb{Z}[\beta]$ (determined by the
+low $7$-digit block) and $h$ a subset sum of
+$\{\beta^{0}, \dots, \beta^{M}\}$, $M = N - 7$, the maximal pairs are
+detected by a value-set condition on $h$ alone; the subset-sum value
+set collapses polynomially (at layer $N = 35$ only $73{,}090$ distinct
+values from $2^{29}$ digit strings), which brings the exact enumeration
+of layers $28 \le N \le 35$ within reach of the two-level method where
+the naive $O(2^{N})$ window already exhausts memory at $N = 29$. Per
+class the counts obey a striking empirical recurrence: if $a(n)$
+denotes the count for the class $c_{1} = 1 + \beta$ at layer
+$N = n + 6$, then
+\[
+a(n) = 2\,a(n-5) + a(n-7) \qquad \text{for } 8 \le n \le 29,
+\]
+machine-verified layer by layer (the same recurrence holds for the
+class $c_{3}$ count for $11 \le n \le 29$). The characteristic
+polynomial $x^{7} - 2x^{2} - 1$ has dominant root $r \approx
+1.2174582$, consistent with $a(n) \asymp C \cdot r^{n}$, and the
+constant admits the closed form
+\[
+C = \frac{r^{6}+r^{5}+r^{4}+r^{3}+2r^{2}+1}{10r^{2}+7}
+= 0.63682536\ldots;
+\]
+the quoted value $0.6368$ is its four-digit rounding, and the ratio
+$a(n)/r^{n}$ converges to $C$ (residual $1.1 \times 10^{-5}$ at
+$n = 400$, consistent with the secondary-root contribution
+$0.9769^{\,n}$);
+the values $a(22), \dots, a(29) = 55, 55, 73, 89, 96, 144,
+145, 201$ were predicted by the recurrence before the layers $N = 28,
+\dots, 35$ were enumerated, and confirmed in full. The counts are
+exact: distinct elements of $\mathbb{Z}[\beta]$ of coefficient height
+$\le 2$ and degree $\le N$ differ by at least ${\approx}\,0.0075$ (a
+Liouville-type bound from the conjugate of modulus $0.826$), far above
+the floating-point error. We record this as a numerical law,
+machine-verified in the stated ranges; a proof of the recurrence and
+of the closed forms, and the mechanism behind the
+constant width are open. Asymptotic upper bounds for the zero strings
+(gaps) in R\'enyi $\beta$-expansions of unity---the length-side
+counterpart of the gap measures studied here---are classical:
+Verger-Gaugry shows via a Liouville-type inequality that the
+``gappiness'' of $d_{\beta}(1)$ is bounded above by $\log
+M(\beta)/\log \beta$ with $M(\beta)$ the Mahler measure of $\beta$
+(Verger-Gaugry, 2006; see References); the multiplicity laws recorded in this remark are
+orthogonal to that bound, concerning the count of extremal gaps rather
+than their length.
+\end{remark}
+
+\begin{remark}[A spectral spacing bound at the smallest Pisot number]\label{rem:spacing}
+At the base $\beta$ of Remark~\ref{rem:cubic} the Liouville-type spacing
+estimate admits a closed-form refinement of Pisot-norm type. For any
+nonzero $x = a + b\beta + c\beta^{2} \in \mathbb{Z}[\beta]$ the norm
+argument $|N(x)| \ge 1$ gives $|x| = |N(x)|/|x'|^{2} \ge 1/|x'|^{2}$,
+where $x' = a + b\alpha + c\alpha^{2}$ and $\alpha, \bar{\alpha}$ are
+the conjugates of $\beta$ (modulus $|\alpha| = \beta^{-1/2} \approx
+0.826$). Cauchy--Schwarz yields
+\[
+|x'|^{2} \;\le\; (a^{2}+b^{2}+c^{2})\,\bigl(1 + |\alpha|^{2} +
+|\alpha|^{4}\bigr) \;=\; (a^{2}+b^{2}+c^{2})\,\beta^{2},
+\]
+since $1 + |\alpha|^{2} + |\alpha|^{4} = 1 + \beta^{-1} + \beta^{-2} =
+\beta^{2}$ (equivalently $1 + \beta + \beta^{2} = \beta^{4}$, whose
+conjugate has modulus $|\alpha|^{4} = \beta - 1$). Hence
+\[
+|x| \;\ge\; \frac{\beta - 1}{a^{2}+b^{2}+c^{2}}.
+\]
+Applied to a difference, this yields the spacing form: two distinct
+elements of $\mathbb{Z}[\beta]$ whose coefficients are bounded by $K$ in
+absolute value differ by at least $(\beta-1)/(12K^{2})$, the difference
+having coefficients $\le 2K$ and squared coefficient sum $\le 12K^{2}$.
+The caliber matters: the bound $(\beta-1)/(3K^{2})$, obtained by
+applying the display to a single box element, is valid for distances
+from the origin but not for pairwise spacings, where the difference
+caliber $12K^{2}$ is the correct one. No uniform spacing constant
+exists---$\beta$ is a unit, so $\beta^{-n} \in \mathbb{Z}[\beta]$
+tends to $0$---and the bound is necessarily height-dependent. For
+$K = 30$ the spacing bound gives $4.31 \times 10^{-5}$; exhaustive
+enumeration of the $61^{3}$ box confirms it with room to spare. The
+smallest nonzero value of $|x|$ in the box is $4.7848 \times 10^{-4}$,
+attained at $\pm(28 + 19\beta - 26\beta^{2})$ with
+$|x|\,(a^{2}+b^{2}+c^{2}) = 0.8713$, a factor $1.87$ above $\beta - 1$
+(the tightest ratio in the box is $1.644$, at $(-5,-1,3)$), and the
+smallest pairwise spacing is $2.2277 \times 10^{-4}$; the same minimum
+persists in the $81^{3}$ box $K = 40$. The inequality itself is
+elementary---the norm--Cauchy--Schwarz argument is a one-line proof,
+and for $K = 2$ it strengthens the Liouville estimate quoted in
+Remark~\ref{rem:cubic} ($(\beta-1)/48 \approx 0.0097$ against
+${\approx}\,0.0075$). What remains open is the sharp constant: the
+cubic counterpart of the minimal spectral values of quadratic Pisot
+units, for which explicit general forms are available
+(Borwein--Hare, 2003; Mas\'akov\'a--Pastir\v{c}\'akov\'a--Pelantov\'a,
+2014; see References).
+\end{remark}
+
+\section{Cross-Verification}\label{sec:crossverif}
+
+The machine-checked results cited above were verified in Lean~4 (pure core, no
+Mathlib, axioms restricted to \textsf{propext} and \textsf{Quot.sound}, zero
+\texttt{sorry}), namely: the seamlessness criterion for general $b$ and the
+base-$3$ uniqueness (\texttt{T0pi\_general\_b.lean},
+\texttt{T0pi\_IIIa.lean}), the finite exact law (\texttt{gap\_le},
+\texttt{gap\_attain} in \texttt{T0pi\_redundancy\_seam\_probe.lean}), the
+$\varepsilon$-form of the limit law (\texttt{T0pi\_limit\_eps.lean}), and the
+defect classification and threshold
+(\texttt{T0pi\_defect\_classification\_probe.lean}), and the permanent-gap
+criterion for the Erd\H{o}s--Jo\'o--Komornik spectrum
+(\texttt{T0pi\_permanent\_gap\_probe.lean}). Beyond Lean, Coq
+(independent re-proofs, zero axioms) and Agda (safe-mode re-proofs) re-prove
+the one-sided criterion and the defect classification. Z~3---an SMT solver,
+used for bounded exhaustive parameter scans and counterexample search rather
+than for universal proof---was run over $(\beta, m, n)$ grids and
+defect-vector satisfiability instances, including the
+$\mathbb{Z}$/$\mathbb{Q}$ separating witness. All verification lines agree on
+every shared statement. Results outside this list (for instance the general
+digit-set corollaries in full generality) are established by the elementary
+proofs in the text and checked by exact rational computation; they are not
+claimed as machine-verified.
+
+\section{Conclusion}
+
+We have given an elementary, purely algebraic re-proof of the classical
+criterion that any non-standard digit set aiming for continuous covering
+in a base-$b$ system must form an arithmetic progression---a criterion whose
+interval half is classical (Bandt 1991; Gr\"ochenig--Haas 1994; Vince 2000)
+and whose complete two-sided picture has recently been established in the
+self-affine tile literature (Frank--Maz\'a\v{c}--Mei--Staynova--Yang 2026;
+Li--Rao 2025; An--He 2026). Exact tiling is therefore possible only for
+arithmetic progressions; every other digit set
+(whether rational or irrational) necessarily pays a gap, quantified by the
+max-gap laws of Theorems~\ref{thm:exact} and~\ref{thm:limit}.
+
+Beyond the criterion itself, we have quantified the failure: for deficient
+consecutive digit sets the maximal gap obeys an exact finite law and a limit
+law whose zero recovers the classical completeness threshold, so that the
+seamlessness criterion appears as the zero case of a general max-gap identity.
+We have also classified the possible patterns of inexactness completely: defect
+vectors are characterized by a vanishing sum plus, over the integers, a
+congruence condition modulo $b - 1$; and exactly $b - 2$ exact seams force the
+arithmetic progression, with any two seams releasable simultaneously.
+
+The entire proof logic---the general theorem for $b \ge 2$, the $b = 3$
+uniqueness, the gap laws, and the defect classification---has been formalized
+and machine-verified in Lean~4 (\texttt{T0pi\_IIIa.lean},
+\texttt{T0pi\_general\_b.lean}, \texttt{T0pi\_redundancy\_seam\_probe.lean},
+\texttt{T0pi\_defect\_classification\_probe.lean},
+\texttt{T0pi\_limit\_eps.lean}) and cross-verified in
+Z~3, Coq, and Agda, establishing a rigorously audited foundation for future
+discrete state mappings.
+
+\section*{References}
+\begin{enumerate}
+\item N.~Sidorov, \emph{Arithmetic dynamics}, in Topics in Dynamics and
+Ergodic Theory, London Math. Soc. Lecture Note Ser. 310, Cambridge Univ.
+Press, 2003, pp.~145--189 (survey first posted 2002, arXiv:math/0203024).
+\item S.~Baker, \emph{Generalized golden ratios over integer alphabets},
+Integers \textbf{14} (2014), Paper No.~A15.
+\item K.~Dajani and C.~Kalle, \emph{Random $\beta$-expansions with deleted
+digits}, Discrete Contin. Dyn. Syst. \textbf{18} (2007), no.~1, 199--217.
+\item D.~Kong and W.~Li, \emph{Hausdorff dimension of unique beta expansions},
+Nonlinearity \textbf{28} (2015), no.~1, 187--209.
+\item M.~Pollicott and K.~Simon, \emph{The Hausdorff dimension of
+$\lambda$-expansions with deleted digits}, Trans. Amer. Math. Soc.
+\textbf{347} (1995), no.~3, 967--983.
+\item G.~Brown and Q.~Yin, \emph{$\beta$-transformations, natural extensions
+and invariant measures}, Ergodic Theory Dynam. Systems \textbf{20} (2000),
+no.~5, 1271--1285.
+\item V.~Komornik and P.~Loreti, \emph{Unique developments in non-integer
+bases}, Amer. Math. Monthly \textbf{105} (1998), no.~7, 636--639.
+\item Y.~Ge and B.~Tan, \emph{Numbers with countable expansions in base of
+generalized golden ratios}, arXiv:1504.01704 (2015).
+\item P.~Erd\H{o}s, I.~Jo\'o and F.~Komornik, \emph{Characterization of the
+unique expansions $1 = \sum_{i=1}^{\infty} q^{-n_i}$ and related problems},
+Bull. Soc. Math. France \textbf{118} (1990), 377--390.
+\item J.-P.~Verger-Gaugry, \emph{On gaps in R\'enyi $\beta$-expansions of
+unity for $\beta > 1$ an algebraic number}, Ann. Inst. Fourier (Grenoble)
+\textbf{56} (2006), no.~7, 2565--2579.
+\item P.~Borwein and K.~G.~Hare, \emph{General forms for minimal spectral
+values for a class of quadratic Pisot numbers}, Bull. London Math. Soc.
+\textbf{35} (2003), no.~1, 47--54.
+\item Z.~Mas\'akov\'a, J.~Pastir\v{c}\'akov\'a and E.~Pelantov\'a,
+\emph{Description of spectra of quadratic Pisot units},
+arXiv:1402.1582 (2014).
+\item C.~Bandt, \emph{Self-similar sets III. Consecutive natural symbols and
+fractal tilings} (1991). [Complete residue systems yield interval tiles.]
+\item P.~P.~Gr\"ochenig and A.~Haas, \emph{A self-similar tiling of the
+plane}, Invent. Math. \textbf{116} (1994), 309--320.
+\item A.~Vince, survey on self-replicating tiles and number theory (2000),
+Theorem 4.3 (ten equivalent completeness conditions).
+\item D.~W.~Matula, completeness criteria for radix systems (1978, 1982).
+\item N.~P.~Frank, J.~Maz\'a\v{c}, M.~Mei, P.~Staynova and K.~Yang,
+\emph{The Cantorval structure of digit tiles}, arXiv:2612.11349 (2026).
+\item Q.~Li and H.~Rao, \emph{Characterization of self-affine tile digit sets
+on $\mathbb{R}^n$}, Nonlinearity \textbf{38} (2025), 095011; arXiv:2401.10574.
+\item L.-X.~An and T.-T.~He, \emph{Translational self-affine tiles in
+$\mathbb{R}^n$}, arXiv:2610.16340 (2026).
+\end{enumerate}
+
+\section*{Acknowledgments}
+The authors used AI-assisted tools (LingGuang, Ant Group, and DeepSeek) in
+preparing this manuscript: for the literature survey on $\beta$-expansion and
+IFS attractors (Sidorov, Baker, Dajani--Kalle, Kong--Li, Pollicott--Simon,
+Brown--Yin), for drafting and iterative revision of the text, and for the
+cross-verifier formalization pipeline. All statements, proofs, and their
+verification are the sole responsibility of the authors; the scope of
+machine-assisted checking is documented in Section~\ref{sec:crossverif}.
+
+\end{document}

@@ -1,0 +1,8 @@
+checks=48 fails=0
+limit law: maxgap_n8 vs (beta-1-m)/(beta(beta-1))
+beta=3 m=1: limit=0.16666667 maxgap_n8=0.16674287 gap_to_limit=7.62e-05
+beta=4 m=1: limit=0.16666667 maxgap_n8=0.16667175 gap_to_limit=5.09e-06
+beta=4 m=2: limit=0.08333333 maxgap_n8=0.08334351 gap_to_limit=1.02e-05
+beta=5 m=1: limit=0.15000000 maxgap_n8=0.15000064 gap_to_limit=6.40e-07
+beta=5 m=2: limit=0.10000000 maxgap_n8=0.10000128 gap_to_limit=1.28e-06
+beta=5 m=3: limit=0.05000000 maxgap_n8=0.05000192 gap_to_limit=1.92e-06

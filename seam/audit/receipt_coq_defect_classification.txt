@@ -1,0 +1,16 @@
+T0pi_defect_classification_probe_coq.v 编译回执（2026-12-08）
+======================================================
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+命令: coqc T0pi_defect_classification_probe_coq.v
+结果: EXIT=0，编译通过（自包含，引理库沿用首探针）
+
+公理依赖检查（Print Assumptions）:
+  defect_sum_zero        : Closed under the global context
+  defect_cong            : Closed under the global context
+  defect_classify_Z      : Closed under the global context
+  defect_realize_Q       : Closed under the global context
+  b_minus_2_forces_arith : Closed under the global context
+  two_defects_realize    : Closed under the global context
+  spike2_not_arith       : Closed under the global context
+  → 零公理依赖，纯构造性证明（Lean 版为 [propext, Quot.sound]）

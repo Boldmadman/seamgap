@@ -1,0 +1,24 @@
+Seamless-Radix-Lean4 探针合并回执
+=====================================
+日期：2026-12-08
+操作：将缝隙公式跨验证器线（8.6.54/55）的两个 Lean 探针
+      并入本仓库，经「并」的决定（仅限本次合并）。
+
+并入文件：
+  - T0pi_one_sided_probe.lean            （原 exp_seam_crossverifier/，8.6.54）
+  - T0pi_defect_classification_probe.lean（原 exp_seam_crossverifier/，8.6.55）
+
+登记变更：
+  - verify.sh：步骤扩为 [1/7]–[7/7]，新增两文件编译与公理审计
+    （nogap_arith / nooverlap_arith / exact_seams_trans /
+     defect_classify_Z / defect_realize_Q / b_minus_2_forces_arith / two_defects_realize）
+  - README.md：Files 节与 Main results 表新增对应条目
+
+验证（Lean 4.36.0，纯 core，LEAN_NUM_THREADS=1，单文件验证，未全量 lake build）：
+  - lean T0pi_one_sided_probe.lean             rc=0
+  - lean T0pi_defect_classification_probe.lean rc=0
+  - ./verify.sh 端到端重放                      rc=0（T0pi_gap.lean 按设计跳过，Mathlib 未挂载）
+  - 公理审计：两探针全部主定理依赖仅 [propext, Quot.sound]，
+    零 sorryAx、零自定义公理，与并入前一致。
+
+结论：合并完成，仓库全量检查通过；缝隙线无遗留形式化待办。

@@ -1,0 +1,946 @@
+== [1/13] Compiling T0pi_IIIa.lean (base-3 uniqueness, v = 2) ==
+    OK
+== [2/13] Compiling T0pi_general_b.lean (seamless iff arithmetic progression, any b >= 2) ==
+    OK
+== [3/13] Compiling T0pi_bridge.lean (sum-squeeze bridge: SeamWeak <-> Seamless, uncond. arithmetic criterion) ==
+    OK
+== [4/13] Compiling T0pi_degenerate.lean (degenerate-case tests: b=1, b=2, constant digits, etc.) ==
+    OK
+== [5/13] Compiling T0pi_one_sided_probe.lean (one-sided seamless theorems: nogap / nooverlap each alone force AP; exact-seam transitivity) ==
+    OK
+== [6/13] Compiling T0pi_defect_classification_probe.lean (defect-vector classification: Z iff congruence, Q sufficiency, b-2 threshold) ==
+    OK
+== [7/13] Compiling T0pi_redundancy_seam_probe.lean (deficient consecutive digit sets: maxgap finite exact law gap_le/gap_attain, limit law) ==
+'rep1_digit' depends on axioms: [propext]
+'rep_shift0' depends on axioms: [propext, Quot.sound]
+'rep_le_Rmax' depends on axioms: [propext, Quot.sound]
+'Rmax_rep' depends on axioms: [propext, Quot.sound]
+'rep1_iff' depends on axioms: [propext, Quot.sound]
+'def_pos' depends on axioms: [propext, Quot.sound]
+'gap_le' depends on axioms: [propext, Quot.sound]
+'gap_attain' depends on axioms: [propext, Quot.sound]
+    OK
+== [8/13] Compiling T0pi_plastic_closed_form_probe.lean (R2 round-11: plastic closed-form Z[beta] skeleton, endpoint dynamics, width beta^-3, 44 digit witnesses) ==
+'tmul_beta_eq_mulB' depends on axioms: [propext]
+'mulB_sub' depends on axioms: [propext, Quot.sound]
+'pow_one_eq_beta' does not depend on any axioms
+'pow_two_eq' does not depend on any axioms
+'uEnd_succ' depends on axioms: [propext, Quot.sound]
+'u_succ_eq_beta_mul_v' depends on axioms: [propext, Quot.sound]
+'triple_ext' depends on axioms: [propext]
+'v_succ_eq_add_width' depends on axioms: [propext, Quot.sound]
+'v_succ_combined' depends on axioms: [propext, Quot.sound]
+'gap_width' depends on axioms: [propext, Quot.sound]
+'pow_five_sub_four' does not depend on any axioms
+'width_inv3' does not depend on any axioms
+'witness_L_3' does not depend on any axioms
+'witness_R_3' does not depend on any axioms
+'witness_L_4' does not depend on any axioms
+'witness_R_4' does not depend on any axioms
+'witness_L_5' does not depend on any axioms
+'witness_R_5' does not depend on any axioms
+'witness_L_6' does not depend on any axioms
+'witness_R_6' does not depend on any axioms
+'witness_L_7' does not depend on any axioms
+'witness_R_7' does not depend on any axioms
+'witness_L_8' does not depend on any axioms
+'witness_R_8' does not depend on any axioms
+'witness_L_9' does not depend on any axioms
+'witness_R_9' does not depend on any axioms
+'witness_L_10' does not depend on any axioms
+'witness_R_10' does not depend on any axioms
+'witness_L_11' does not depend on any axioms
+'witness_R_11' does not depend on any axioms
+'witness_L_12' does not depend on any axioms
+'witness_R_12' does not depend on any axioms
+'witness_L_13' does not depend on any axioms
+'witness_R_13' does not depend on any axioms
+'witness_L_14' does not depend on any axioms
+'witness_R_14' does not depend on any axioms
+'witness_L_15' does not depend on any axioms
+'witness_R_15' does not depend on any axioms
+'witness_L_16' does not depend on any axioms
+'witness_R_16' does not depend on any axioms
+'witness_L_17' does not depend on any axioms
+'witness_R_17' does not depend on any axioms
+'witness_L_18' does not depend on any axioms
+'witness_R_18' does not depend on any axioms
+'witness_L_19' does not depend on any axioms
+'witness_R_19' does not depend on any axioms
+'witness_L_20' does not depend on any axioms
+'witness_R_20' does not depend on any axioms
+'witness_L_21' does not depend on any axioms
+'witness_R_21' does not depend on any axioms
+'witness_L_22' does not depend on any axioms
+'witness_R_22' does not depend on any axioms
+'witness_L_23' does not depend on any axioms
+'witness_R_23' does not depend on any axioms
+'witness_L_24' does not depend on any axioms
+'witness_R_24' does not depend on any axioms
+'neg_control_nonunique' does not depend on any axioms
+    OK
+== [9/13] Compiling T0pi_swap_chain_probe.lean (R2 round-8: exchange formalization + closed-form borrow chains, 19 theorems) ==
+T0pi_swap_chain_probe.lean:507:63: warning: This simp argument is unused:
+  Nat.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [evalW, ih, hb, Bool.false_eq_true, reduceIte, Nat.mul_zero, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_swap_chain_probe.lean:508:8: warning: This simp argument is unused:
+  Nat.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [evalW, ih, hb, Bool.false_eq_true, reduceIte, Nat.mul_add, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_swap_chain_probe.lean:524:41: warning: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [evalW, wgt, Nat.pow_zero, Dnum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_swap_chain_probe.lean:526:20: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_swap_chain_probe.lean:527:21: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_swap_chain_probe.lean:541:22: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wgt, Nat.pow_zero, Nat.mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_swap_chain_probe.lean:542:23: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'exchange_intrusive' depends on axioms: [propext, Quot.sound]
+'intrusive_exchange' depends on axioms: [propext, Quot.sound]
+'chainB_top_sum' depends on axioms: [propext, Quot.sound]
+'chainB0_sum' depends on axioms: [propext, Quot.sound]
+'chainA0_sum' depends on axioms: [propext, Quot.sound]
+'chainB1a_sum' depends on axioms: [propext, Quot.sound]
+'chainB1b_sum' depends on axioms: [propext, Quot.sound]
+'chainA1a_sum' depends on axioms: [propext, Quot.sound]
+'chainA1b_sum' depends on axioms: [propext, Quot.sound]
+'chainB0_bound' depends on axioms: [propext, Quot.sound]
+'chainA0_bound' depends on axioms: [propext, Quot.sound]
+'chainB1a_bound' depends on axioms: [propext, Quot.sound]
+'chainB1b_bound' depends on axioms: [propext, Quot.sound]
+'chainA1a_bound' depends on axioms: [propext, Quot.sound]
+'chainA1b_bound' depends on axioms: [propext, Quot.sound]
+'evalW_mem_Dnum' depends on axioms: [propext, Quot.sound]
+'factorB0_intrusive' depends on axioms: [propext, Quot.sound]
+'factorA0_intrusive' depends on axioms: [propext, Quot.sound]
+'neg_control_degenerate' depends on axioms: [propext, Quot.sound]
+    OK
+== [10/13] Compiling T0pi_counter_grammar_probe.lean (R2 round-6: mode sequence = binary +1 counter trajectory, 11 theorems) ==
+T0pi_counter_grammar_probe.lean:170:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+T0pi_counter_grammar_probe.lean:170:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+T0pi_counter_grammar_probe.lean:184:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+T0pi_counter_grammar_probe.lean:197:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+T0pi_counter_grammar_probe.lean:197:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+T0pi_counter_grammar_probe.lean:218:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'gapN_succ' depends on axioms: [propext, Quot.sound]
+'sumG_bound' depends on axioms: [propext, Quot.sound]
+'sumD_eq' depends on axioms: [propext, Quot.sound]
+'sumD_lt_gap' depends on axioms: [propext, Quot.sound]
+'cs_le_sumD' depends on axioms: [propext, Quot.sound]
+'cs_mono' depends on axioms: [propext, Quot.sound]
+'bitVal_even' depends on axioms: [propext]
+'bitVal_odd' depends on axioms: [propext]
+'bitVal_zero_even' depends on axioms: [propext]
+'bitVal_zero_odd' depends on axioms: [propext, Quot.sound]
+'carry_structure' depends on axioms: [propext, Quot.sound]
+    OK
+== [11/13] Compiling T0pi_forbidden_factor_probe.lean (R2 round-7: forbidden-factor characterization 00001/11110, append rule + tribonacci+1 counts, 8 theorems) ==
+'trim4_append' depends on axioms: [propext, Quot.sound]
+'hasF5_append' depends on axioms: [propext, Quot.sound]
+'good_append' depends on axioms: [propext, Quot.sound]
+'good_append_true' depends on axioms: [propext, Quot.sound]
+'good_append_false' depends on axioms: [propext, Quot.sound]
+'admCount_seq' does not depend on any axioms
+'admCount_tribonacci' does not depend on any axioms
+'neg_control' does not depend on any axioms
+    OK
+== [12/13] Compiling T0pi_quartic_cubic_class_probe.lean (R2 round-14: quartic/cubic class structure — cubic Z[beta] arithmetic, five c witness words with five gaps = beta^-1, rewrite directions A/E/D, c2-c1 = beta^2 shift, quartic tmax = beta^-6+beta^-7) ==
+'cubic_inv' does not depend on any axioms
+'cubic_inv2' does not depend on any axioms
+'cubic_inv5' does not depend on any axioms
+'cubic_pow6' does not depend on any axioms
+'c1_val' does not depend on any axioms
+'c2_val' does not depend on any axioms
+'c3_val' does not depend on any axioms
+'c4_val' does not depend on any axioms
+'c5_val' does not depend on any axioms
+'v1_val' does not depend on any axioms
+'v2_val' does not depend on any axioms
+'v3_val' does not depend on any axioms
+'v4_val' does not depend on any axioms
+'v5_val' does not depend on any axioms
+'gap1' does not depend on any axioms
+'gap2' does not depend on any axioms
+'gap3' does not depend on any axioms
+'gap4' does not depend on any axioms
+'gap5' does not depend on any axioms
+'c_distinct' does not depend on any axioms
+'rewriteA' does not depend on any axioms
+'rewriteE' does not depend on any axioms
+'rewriteD' does not depend on any axioms
+'c2_c1_shift' does not depend on any axioms
+'shift_gap' does not depend on any axioms
+'v2_v1_shift' does not depend on any axioms
+'quartic_inv' does not depend on any axioms
+'quartic_inv3' does not depend on any axioms
+'quartic_tmax' does not depend on any axioms
+'quartic_tmax8' does not depend on any axioms
+'quartic_d1_seed' does not depend on any axioms
+    OK
+== [13/14] Compiling T0pi_F_core_interference_probe.lean (R2 round-15: F core digital characterization — block-shift table c1/c3/c4→+beta^2, c2+beta^2=beta^5 overflow, interference gap beta^-3, delta-minus constant, F13 witness B(u)={c1,c2,c4} with exhaustive no-c3/no-c5 rep checks) ==
+'chkBelow_spec' depends on axioms: [propext, Quot.sound]
+'chkLow7_spec' depends on axioms: [propext, Quot.sound]
+'shift_c1_c2' does not depend on any axioms
+'shift_c3_c4' does not depend on any axioms
+'shift_c4_c5' does not depend on any axioms
+'c2_shift_beta5' does not depend on any axioms
+'beta5_mask_witness' does not depend on any axioms
+'beta5_not_five' does not depend on any axioms
+'inv5_recovery' does not depend on any axioms
+'interference_gap' does not depend on any axioms
+'gap_is_inv3' does not depend on any axioms
+'delta_minus_const' does not depend on any axioms
+'F13_same_value' does not depend on any axioms
+'F13_low7' does not depend on any axioms
+'F13_decomp' does not depend on any axioms
+'F13_no_c3_rep' depends on axioms: [propext, Quot.sound]
+'F13_no_c5_rep' depends on axioms: [propext, Quot.sound]
+'F13_signature' depends on axioms: [propext, Quot.sound]
+'F13_interference_mask' does not depend on any axioms
+'F13_interference_gap' does not depend on any axioms
+'F13_c2_recovery' does not depend on any axioms
+'F13_c4_shift' does not depend on any axioms
+    OK
+== [14/15] Compiling T0pi_pure_core_algebra_probe.lean (R2 round-17: pure-core limit package — cmul commutativity, beta^7 injectivity (det=1), forall-s interference, general-width digit decomposition, algebraic bridge rep_implies_high, zero Classical.choice) ==
+T0pi_pure_core_algebra_probe.lean:80:14: warning: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Int.mul_comm, int_mul_left_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_pure_core_algebra_probe.lean:80:43: warning: This simp argument is unused:
+  int_mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Prod.mk.injEq, Int.mul_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'cmul_comm' depends on axioms: [propext]
+'cmul_cPOW7_inj' depends on axioms: [propext, Quot.sound]
+'evalMask_mod' depends on axioms: [propext, Quot.sound]
+'decomp8'' depends on axioms: [propext, Quot.sound]
+'decomp8_mask' depends on axioms: [propext, Quot.sound]
+'decomp_gen' depends on axioms: [propext, Quot.sound]
+'decomp14' depends on axioms: [propext, Quot.sound]
+'interference_forall_s' depends on axioms: [propext, Quot.sound]
+'rep_implies_high' depends on axioms: [propext, Quot.sound]
+'no_c3_width' depends on axioms: [propext, Quot.sound]
+'no_c3_width7' depends on axioms: [propext, Quot.sound]
+'F13_no_c3_algebraic' depends on axioms: [propext, Quot.sound]
+    OK
+== [15/15] Compiling T0pi_seed_collision_shift_probe.lean (R2 round-18: seed chain r_N = beta^2 r_{N-2} - 2 in Z[beta], collision identity beta^7 h'' = beta^5 h' - beta^2, seed = collision + beta^2, A1+A2 window-translation invariance composite lemma, zero Classical.choice) ==
+'mulB2_eq' depends on axioms: [propext]
+'seedChain_3' does not depend on any axioms
+'seed_chain_erratum' does not depend on any axioms
+'c1_eq_34' does not depend on any axioms
+'c3_cancel_34' does not depend on any axioms
+'survival_preserved' depends on axioms: [propext]
+'win_map' depends on axioms: [propext]
+'gaps_map_add' depends on axioms: [propext]
+    OK
+== [16/16] Compiling T0pi_c_group_closed_form_probe.lean (R2 round-18 second batch: C-group certificate closed forms — beta^7 injectivity, collision partner h'' = (beta-1)h' - beta^2 + 2, seed chain r_{N+4} = beta^4 r_N - 2 beta^3, collision chain coll' = beta^2 coll + (beta-1), zero Classical.choice) ==
+'cmul7_inj' depends on axioms: [propext, Quot.sound]
+'partner_spec' depends on axioms: [propext, Quot.sound]
+'coll_unique' depends on axioms: [propext, Quot.sound]
+'partner_34' does not depend on any axioms
+'cmulB2_sq' depends on axioms: [propext, Quot.sound]
+'seedChain_4step' depends on axioms: [propext, Quot.sound]
+'coll_chain' depends on axioms: [propext, Quot.sound]
+'coll_chain_check3' does not depend on any axioms
+    OK
+== [17/17] Compiling T0pi_b1_composite_probe.lean (R2 round-18 third batch: B1 composite closure — beta^5/beta^7 injectivity, four-image constants, six pairwise image-intersection iff explicit h-shifts, collision-pair witness coll28, zero Classical.choice) ==
+'cmul5_inj' depends on axioms: [propext, Quot.sound]
+'cmul7_inj' depends on axioms: [propext, Quot.sound]
+'img_I1_ne_I2' does not depend on any axioms
+'b1_I1I2' depends on axioms: [propext, Quot.sound]
+'b1_I1I3' depends on axioms: [propext, Quot.sound]
+'b1_I2I3' depends on axioms: [propext, Quot.sound]
+'b1_I1I4' depends on axioms: [propext, Quot.sound]
+'b1_I2I4' depends on axioms: [propext, Quot.sound]
+'b1_I3I4' depends on axioms: [propext, Quot.sound]
+'b1_I14_collision_witness' does not depend on any axioms
+'b1_I14_collision_values' does not depend on any axioms
+    OK
+== [18/18] Compiling T0pi_d3_residual_probe.lean (R2 round-18 fourth batch: D3 residual identity — sigma set {-(1+beta), -(2+beta)}, classification theorem uniqueness up to explicit beta^-5 shift, 9-layer exact (r,h',sigma) witnesses, even-layer exception triples + forced preimages, zero Classical.choice) ==
+'sig1_def' does not depend on any axioms
+'sig2_def' does not depend on any axioms
+'cmul5_binv5' does not depend on any axioms
+'d3_classify' depends on axioms: [propext, Quot.sound]
+'d3_unique_same_sigma' depends on axioms: [propext, Quot.sound]
+'d3_27_repr' does not depend on any axioms
+'d3_27_img_nodup' does not depend on any axioms
+'d3_27_h_nodup' does not depend on any axioms
+'d3_27_full_nodup' does not depend on any axioms
+'d3_27_count' does not depend on any axioms
+'d3_28_repr' does not depend on any axioms
+'d3_28_img_nodup' does not depend on any axioms
+'d3_28_h_nodup' does not depend on any axioms
+'d3_28_full_nodup' does not depend on any axioms
+'d3_28_count' does not depend on any axioms
+'d3_28_exc_full_nodup' does not depend on any axioms
+'d3_28_exc_preimage' does not depend on any axioms
+'d3_29_repr' does not depend on any axioms
+'d3_29_img_nodup' does not depend on any axioms
+'d3_29_h_nodup' does not depend on any axioms
+'d3_29_full_nodup' does not depend on any axioms
+'d3_29_count' does not depend on any axioms
+'d3_30_repr' does not depend on any axioms
+'d3_30_img_nodup' does not depend on any axioms
+'d3_30_h_nodup' does not depend on any axioms
+'d3_30_full_nodup' does not depend on any axioms
+'d3_30_count' does not depend on any axioms
+'d3_30_exc_full_nodup' does not depend on any axioms
+'d3_30_exc_preimage' does not depend on any axioms
+'d3_31_repr' does not depend on any axioms
+'d3_31_img_nodup' does not depend on any axioms
+'d3_31_h_nodup' does not depend on any axioms
+'d3_31_full_nodup' does not depend on any axioms
+'d3_31_count' does not depend on any axioms
+'d3_32_repr' does not depend on any axioms
+'d3_32_img_nodup' does not depend on any axioms
+'d3_32_h_nodup' does not depend on any axioms
+'d3_32_full_nodup' does not depend on any axioms
+'d3_32_count' does not depend on any axioms
+'d3_32_exc_full_nodup' does not depend on any axioms
+'d3_32_exc_preimage' does not depend on any axioms
+'d3_33_repr' does not depend on any axioms
+'d3_33_img_nodup' does not depend on any axioms
+'d3_33_h_nodup' does not depend on any axioms
+'d3_33_full_nodup' does not depend on any axioms
+'d3_33_count' does not depend on any axioms
+'d3_34_repr' does not depend on any axioms
+'d3_34_img_nodup' does not depend on any axioms
+'d3_34_h_nodup' does not depend on any axioms
+'d3_34_full_nodup' does not depend on any axioms
+'d3_34_count' does not depend on any axioms
+'d3_34_exc_full_nodup' does not depend on any axioms
+'d3_34_exc_preimage' does not depend on any axioms
+'d3_35_repr' does not depend on any axioms
+'d3_35_img_nodup' does not depend on any axioms
+'d3_35_h_nodup' does not depend on any axioms
+'d3_35_full_nodup' does not depend on any axioms
+'d3_35_count' does not depend on any axioms
+    OK
+== [19/19] Compiling T0pi_c5_recurrence_probe.lean (R2 round-18 fifth batch: C-5 c5 eighth-order recurrence — 21-layer decide witnesses n=15..35, difference d(n)=c5(n)+c5(n-1) in c1-type recurrence, characteristic polynomial (x+1)(x^7-2x^2-1) coefficient-level factorization, zero Classical.choice) ==
+'c5_data_anchors' does not depend on any axioms
+'c5_rec_all' does not depend on any axioms
+'c5_diff_c1type' does not depend on any axioms
+'char_poly_factor' depends on axioms: [propext]
+'rec_coeffs_match_char_poly' does not depend on any axioms
+    OK
+== [20/20] Compiling T0pi_zbeta_no_zero_divisor_probe.lean (R2 round-19: Z[beta] no-zero-divisor probe — cmul measure descent no_zero_divisors, halve_step, mul_left_cancel, 64-entry parity table, norm anisotropy cnorm_parity_table/norm_aniso, zero Classical.choice) ==
+T0pi_zbeta_no_zero_divisor_probe.lean:69:14: warning: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Int.mul_comm, int_mul_left_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T0pi_zbeta_no_zero_divisor_probe.lean:69:43: warning: This simp argument is unused:
+  int_mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Prod.mk.injEq, Int.mul_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'no_zero_divisors' depends on axioms: [propext, Quot.sound]
+'halve_step' depends on axioms: [propext, Quot.sound]
+'table64' depends on axioms: [propext]
+'norm_aniso' depends on axioms: [propext, Quot.sound]
+'mul_left_cancel' depends on axioms: [propext, Quot.sound]
+    OK
+== [21/22] Compiling T0pi_swap_chain_a2_probe.lean (R2 round-20: a=2 borrow-chain continuation — eight chains / ten completions as exact integer identities delta = c*5^(N-14), all c in (0, 5^14), min-delta arbitration for the two double-completion chains, N-independence verified N=14..32, zero Classical.choice) ==
+    OK
+== [22/23] Compiling T0pi_swap_chain_a3_probe.lean (R2 round-21: a=3 borrow-chain continuation — sixteen chains / 22 completions as exact integer identities delta = c*5^(N-16), all c in (0, 5^16), min-delta arbitration for the four multi-completion chains, N-independence verified N=16..32, zero Classical.choice) ==
+    OK
+== [23/23] Compiling T0pi_swap_chain_a4_probe.lean (R2 round-22: a=4 borrow-chain continuation — thirty-two chains / 60 completions as exact integer identities delta = c*5^(N-18), all c in (0, 5^18), min-delta arbitration for the eighteen multi-completion chains, N-independence verified N=18..34, zero Classical.choice) ==
+    OK
+== [24/24] Compiling T0pi_borrow_general_a_pilot.lean (R2 round-23: general-a borrow-chain skeleton pilot — superincreasing layer spectrum pair_super, in-pair option bound wgt_pair_mono, pruning necessity prune_necessity (two-sided-inequality form), a-independent, zero Classical.choice) ==
+'pair_super' depends on axioms: [propext, Quot.sound]
+'wgt_pair_mono' depends on axioms: [propext, Quot.sound]
+'prune_necessity' depends on axioms: [propext, Quot.sound]
+    OK
+== [25/24] Axiom dependencies of main theorems ==
+'third_digit_unique' depends on axioms: [propext]
+'cover_iff_two' depends on axioms: [propext, Quot.sound]
+'seam_iff_arith' depends on axioms: [propext, Quot.sound]
+'arith_seamless' depends on axioms: [propext, Quot.sound]
+'third_digit_seam' depends on axioms: [propext, Quot.sound]
+'T0piBridge.seam_weak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T0piBridge.seam_iff_arith_uncond' depends on axioms: [propext, Quot.sound]
+'nogap_arith' depends on axioms: [propext, Quot.sound]
+'nooverlap_arith' depends on axioms: [propext, Quot.sound]
+'exact_seams_trans' depends on axioms: [propext, Quot.sound]
+'defect_classify_Z' depends on axioms: [propext, Quot.sound]
+'defect_realize_Q' depends on axioms: [propext, Quot.sound]
+'b_minus_2_forces_arith' depends on axioms: [propext, Quot.sound]
+'two_defects_realize' depends on axioms: [propext, Quot.sound]
+'rep1_digit' depends on axioms: [propext]
+'rep_shift0' depends on axioms: [propext, Quot.sound]
+'rep_le_Rmax' depends on axioms: [propext, Quot.sound]
+'Rmax_rep' depends on axioms: [propext, Quot.sound]
+'rep1_iff' depends on axioms: [propext, Quot.sound]
+'def_pos' depends on axioms: [propext, Quot.sound]
+'gap_le' depends on axioms: [propext, Quot.sound]
+'gap_attain' depends on axioms: [propext, Quot.sound]
+'gap_le' depends on axioms: [propext, Quot.sound]
+'gap_attain' depends on axioms: [propext, Quot.sound]
+/tmp/tmp.LU0tynjO0c:507:63: warning: This simp argument is unused:
+  Nat.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [evalW, ih, hb, Bool.false_eq_true, reduceIte, Nat.mul_zero, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LU0tynjO0c:508:8: warning: This simp argument is unused:
+  Nat.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [evalW, ih, hb, Bool.false_eq_true, reduceIte, Nat.mul_add, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LU0tynjO0c:524:41: warning: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [evalW, wgt, Nat.pow_zero, Dnum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LU0tynjO0c:526:20: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LU0tynjO0c:527:21: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LU0tynjO0c:541:22: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wgt, Nat.pow_zero, Nat.mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LU0tynjO0c:542:23: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'exchange_intrusive' depends on axioms: [propext, Quot.sound]
+'intrusive_exchange' depends on axioms: [propext, Quot.sound]
+'chainB_top_sum' depends on axioms: [propext, Quot.sound]
+'chainB0_sum' depends on axioms: [propext, Quot.sound]
+'chainA0_sum' depends on axioms: [propext, Quot.sound]
+'chainB1a_sum' depends on axioms: [propext, Quot.sound]
+'chainB1b_sum' depends on axioms: [propext, Quot.sound]
+'chainA1a_sum' depends on axioms: [propext, Quot.sound]
+'chainA1b_sum' depends on axioms: [propext, Quot.sound]
+'chainB0_bound' depends on axioms: [propext, Quot.sound]
+'chainA0_bound' depends on axioms: [propext, Quot.sound]
+'chainB1a_bound' depends on axioms: [propext, Quot.sound]
+'chainB1b_bound' depends on axioms: [propext, Quot.sound]
+'chainA1a_bound' depends on axioms: [propext, Quot.sound]
+'chainA1b_bound' depends on axioms: [propext, Quot.sound]
+'evalW_mem_Dnum' depends on axioms: [propext, Quot.sound]
+'factorB0_intrusive' depends on axioms: [propext, Quot.sound]
+'factorA0_intrusive' depends on axioms: [propext, Quot.sound]
+'neg_control_degenerate' depends on axioms: [propext, Quot.sound]
+'exchange_intrusive' depends on axioms: [propext, Quot.sound]
+'intrusive_exchange' depends on axioms: [propext, Quot.sound]
+'factorB0_intrusive' depends on axioms: [propext, Quot.sound]
+'factorA0_intrusive' depends on axioms: [propext, Quot.sound]
+/tmp/tmp.9EqDpEZnaz:170:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/tmp.9EqDpEZnaz:170:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/tmp.9EqDpEZnaz:184:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/tmp.9EqDpEZnaz:197:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/tmp.9EqDpEZnaz:197:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/tmp.9EqDpEZnaz:218:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'gapN_succ' depends on axioms: [propext, Quot.sound]
+'sumG_bound' depends on axioms: [propext, Quot.sound]
+'sumD_eq' depends on axioms: [propext, Quot.sound]
+'sumD_lt_gap' depends on axioms: [propext, Quot.sound]
+'cs_le_sumD' depends on axioms: [propext, Quot.sound]
+'cs_mono' depends on axioms: [propext, Quot.sound]
+'bitVal_even' depends on axioms: [propext]
+'bitVal_odd' depends on axioms: [propext]
+'bitVal_zero_even' depends on axioms: [propext]
+'bitVal_zero_odd' depends on axioms: [propext, Quot.sound]
+'carry_structure' depends on axioms: [propext, Quot.sound]
+'gapN_succ' depends on axioms: [propext, Quot.sound]
+'sumD_lt_gap' depends on axioms: [propext, Quot.sound]
+'cs_mono' depends on axioms: [propext, Quot.sound]
+'carry_structure' depends on axioms: [propext, Quot.sound]
+'trim4_append' depends on axioms: [propext, Quot.sound]
+'hasF5_append' depends on axioms: [propext, Quot.sound]
+'good_append' depends on axioms: [propext, Quot.sound]
+'good_append_true' depends on axioms: [propext, Quot.sound]
+'good_append_false' depends on axioms: [propext, Quot.sound]
+'admCount_seq' does not depend on any axioms
+'admCount_tribonacci' does not depend on any axioms
+'neg_control' does not depend on any axioms
+'hasF5_append' depends on axioms: [propext, Quot.sound]
+'good_append_true' depends on axioms: [propext, Quot.sound]
+'good_append_false' depends on axioms: [propext, Quot.sound]
+'admCount_seq' does not depend on any axioms
+'tmul_beta_eq_mulB' depends on axioms: [propext]
+'mulB_sub' depends on axioms: [propext, Quot.sound]
+'pow_one_eq_beta' does not depend on any axioms
+'pow_two_eq' does not depend on any axioms
+'uEnd_succ' depends on axioms: [propext, Quot.sound]
+'u_succ_eq_beta_mul_v' depends on axioms: [propext, Quot.sound]
+'triple_ext' depends on axioms: [propext]
+'v_succ_eq_add_width' depends on axioms: [propext, Quot.sound]
+'v_succ_combined' depends on axioms: [propext, Quot.sound]
+'gap_width' depends on axioms: [propext, Quot.sound]
+'pow_five_sub_four' does not depend on any axioms
+'width_inv3' does not depend on any axioms
+'witness_L_3' does not depend on any axioms
+'witness_R_3' does not depend on any axioms
+'witness_L_4' does not depend on any axioms
+'witness_R_4' does not depend on any axioms
+'witness_L_5' does not depend on any axioms
+'witness_R_5' does not depend on any axioms
+'witness_L_6' does not depend on any axioms
+'witness_R_6' does not depend on any axioms
+'witness_L_7' does not depend on any axioms
+'witness_R_7' does not depend on any axioms
+'witness_L_8' does not depend on any axioms
+'witness_R_8' does not depend on any axioms
+'witness_L_9' does not depend on any axioms
+'witness_R_9' does not depend on any axioms
+'witness_L_10' does not depend on any axioms
+'witness_R_10' does not depend on any axioms
+'witness_L_11' does not depend on any axioms
+'witness_R_11' does not depend on any axioms
+'witness_L_12' does not depend on any axioms
+'witness_R_12' does not depend on any axioms
+'witness_L_13' does not depend on any axioms
+'witness_R_13' does not depend on any axioms
+'witness_L_14' does not depend on any axioms
+'witness_R_14' does not depend on any axioms
+'witness_L_15' does not depend on any axioms
+'witness_R_15' does not depend on any axioms
+'witness_L_16' does not depend on any axioms
+'witness_R_16' does not depend on any axioms
+'witness_L_17' does not depend on any axioms
+'witness_R_17' does not depend on any axioms
+'witness_L_18' does not depend on any axioms
+'witness_R_18' does not depend on any axioms
+'witness_L_19' does not depend on any axioms
+'witness_R_19' does not depend on any axioms
+'witness_L_20' does not depend on any axioms
+'witness_R_20' does not depend on any axioms
+'witness_L_21' does not depend on any axioms
+'witness_R_21' does not depend on any axioms
+'witness_L_22' does not depend on any axioms
+'witness_R_22' does not depend on any axioms
+'witness_L_23' does not depend on any axioms
+'witness_R_23' does not depend on any axioms
+'witness_L_24' does not depend on any axioms
+'witness_R_24' does not depend on any axioms
+'neg_control_nonunique' does not depend on any axioms
+'tmul_beta_eq_mulB' depends on axioms: [propext]
+'uEnd_succ' depends on axioms: [propext, Quot.sound]
+'u_succ_eq_beta_mul_v' depends on axioms: [propext, Quot.sound]
+'v_succ_eq_add_width' depends on axioms: [propext, Quot.sound]
+'gap_width' depends on axioms: [propext, Quot.sound]
+'width_inv3' does not depend on any axioms
+'witness_L_24' does not depend on any axioms
+'witness_R_24' does not depend on any axioms
+'neg_control_nonunique' does not depend on any axioms
+'cubic_inv' does not depend on any axioms
+'cubic_inv2' does not depend on any axioms
+'cubic_inv5' does not depend on any axioms
+'cubic_pow6' does not depend on any axioms
+'c1_val' does not depend on any axioms
+'c2_val' does not depend on any axioms
+'c3_val' does not depend on any axioms
+'c4_val' does not depend on any axioms
+'c5_val' does not depend on any axioms
+'v1_val' does not depend on any axioms
+'v2_val' does not depend on any axioms
+'v3_val' does not depend on any axioms
+'v4_val' does not depend on any axioms
+'v5_val' does not depend on any axioms
+'gap1' does not depend on any axioms
+'gap2' does not depend on any axioms
+'gap3' does not depend on any axioms
+'gap4' does not depend on any axioms
+'gap5' does not depend on any axioms
+'c_distinct' does not depend on any axioms
+'rewriteA' does not depend on any axioms
+'rewriteE' does not depend on any axioms
+'rewriteD' does not depend on any axioms
+'c2_c1_shift' does not depend on any axioms
+'shift_gap' does not depend on any axioms
+'v2_v1_shift' does not depend on any axioms
+'quartic_inv' does not depend on any axioms
+'quartic_inv3' does not depend on any axioms
+'quartic_tmax' does not depend on any axioms
+'quartic_tmax8' does not depend on any axioms
+'quartic_d1_seed' does not depend on any axioms
+'cubic_inv' does not depend on any axioms
+'c1_val' does not depend on any axioms
+'gap1' does not depend on any axioms
+'c_distinct' does not depend on any axioms
+'rewriteA' does not depend on any axioms
+'rewriteE' does not depend on any axioms
+'rewriteD' does not depend on any axioms
+'c2_c1_shift' does not depend on any axioms
+'shift_gap' does not depend on any axioms
+'quartic_tmax' does not depend on any axioms
+'quartic_d1_seed' does not depend on any axioms
+'chkBelow_spec' depends on axioms: [propext, Quot.sound]
+'chkLow7_spec' depends on axioms: [propext, Quot.sound]
+'shift_c1_c2' does not depend on any axioms
+'shift_c3_c4' does not depend on any axioms
+'shift_c4_c5' does not depend on any axioms
+'c2_shift_beta5' does not depend on any axioms
+'beta5_mask_witness' does not depend on any axioms
+'beta5_not_five' does not depend on any axioms
+'inv5_recovery' does not depend on any axioms
+'interference_gap' does not depend on any axioms
+'gap_is_inv3' does not depend on any axioms
+'delta_minus_const' does not depend on any axioms
+'F13_same_value' does not depend on any axioms
+'F13_low7' does not depend on any axioms
+'F13_decomp' does not depend on any axioms
+'F13_no_c3_rep' depends on axioms: [propext, Quot.sound]
+'F13_no_c5_rep' depends on axioms: [propext, Quot.sound]
+'F13_signature' depends on axioms: [propext, Quot.sound]
+'F13_interference_mask' does not depend on any axioms
+'F13_interference_gap' does not depend on any axioms
+'F13_c2_recovery' does not depend on any axioms
+'F13_c4_shift' does not depend on any axioms
+'chkBelow_spec' depends on axioms: [propext, Quot.sound]
+'chkLow7_spec' depends on axioms: [propext, Quot.sound]
+'F13_signature' depends on axioms: [propext, Quot.sound]
+'F13_interference_gap' does not depend on any axioms
+'F13_c2_recovery' does not depend on any axioms
+/tmp/tmp.WvgMKlQ2Jb:80:14: warning: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Int.mul_comm, int_mul_left_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.WvgMKlQ2Jb:80:43: warning: This simp argument is unused:
+  int_mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Prod.mk.injEq, Int.mul_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'cmul_comm' depends on axioms: [propext]
+'cmul_cPOW7_inj' depends on axioms: [propext, Quot.sound]
+'evalMask_mod' depends on axioms: [propext, Quot.sound]
+'decomp8'' depends on axioms: [propext, Quot.sound]
+'decomp8_mask' depends on axioms: [propext, Quot.sound]
+'decomp_gen' depends on axioms: [propext, Quot.sound]
+'decomp14' depends on axioms: [propext, Quot.sound]
+'interference_forall_s' depends on axioms: [propext, Quot.sound]
+'rep_implies_high' depends on axioms: [propext, Quot.sound]
+'no_c3_width' depends on axioms: [propext, Quot.sound]
+'no_c3_width7' depends on axioms: [propext, Quot.sound]
+'F13_no_c3_algebraic' depends on axioms: [propext, Quot.sound]
+'cmul_comm' depends on axioms: [propext]
+'cmul_cPOW7_inj' depends on axioms: [propext, Quot.sound]
+'evalMask_mod' depends on axioms: [propext, Quot.sound]
+'decomp_gen' depends on axioms: [propext, Quot.sound]
+'interference_forall_s' depends on axioms: [propext, Quot.sound]
+'rep_implies_high' depends on axioms: [propext, Quot.sound]
+'no_c3_width7' depends on axioms: [propext, Quot.sound]
+'mulB2_eq' depends on axioms: [propext]
+'seedChain_3' does not depend on any axioms
+'seed_chain_erratum' does not depend on any axioms
+'c1_eq_34' does not depend on any axioms
+'c3_cancel_34' does not depend on any axioms
+'survival_preserved' depends on axioms: [propext]
+'win_map' depends on axioms: [propext]
+'gaps_map_add' depends on axioms: [propext]
+'mulB2_eq' depends on axioms: [propext]
+'seedChain_3' does not depend on any axioms
+'seed_chain_erratum' does not depend on any axioms
+'c1_eq_34' does not depend on any axioms
+'c3_cancel_34' does not depend on any axioms
+'survival_preserved' depends on axioms: [propext]
+'win_map' depends on axioms: [propext]
+'gaps_map_add' depends on axioms: [propext]
+'cmul7_inj' depends on axioms: [propext, Quot.sound]
+'partner_spec' depends on axioms: [propext, Quot.sound]
+'coll_unique' depends on axioms: [propext, Quot.sound]
+'partner_34' does not depend on any axioms
+'cmulB2_sq' depends on axioms: [propext, Quot.sound]
+'seedChain_4step' depends on axioms: [propext, Quot.sound]
+'coll_chain' depends on axioms: [propext, Quot.sound]
+'coll_chain_check3' does not depend on any axioms
+'cmul7_inj' depends on axioms: [propext, Quot.sound]
+'partner_spec' depends on axioms: [propext, Quot.sound]
+'coll_unique' depends on axioms: [propext, Quot.sound]
+'partner_34' does not depend on any axioms
+'cmulB2_sq' depends on axioms: [propext, Quot.sound]
+'seedChain_4step' depends on axioms: [propext, Quot.sound]
+'coll_chain' depends on axioms: [propext, Quot.sound]
+'coll_chain_check3' does not depend on any axioms
+'cmul5_inj' depends on axioms: [propext, Quot.sound]
+'cmul7_inj' depends on axioms: [propext, Quot.sound]
+'img_I1_ne_I2' does not depend on any axioms
+'b1_I1I2' depends on axioms: [propext, Quot.sound]
+'b1_I1I3' depends on axioms: [propext, Quot.sound]
+'b1_I2I3' depends on axioms: [propext, Quot.sound]
+'b1_I1I4' depends on axioms: [propext, Quot.sound]
+'b1_I2I4' depends on axioms: [propext, Quot.sound]
+'b1_I3I4' depends on axioms: [propext, Quot.sound]
+'b1_I14_collision_witness' does not depend on any axioms
+'b1_I14_collision_values' does not depend on any axioms
+'cmul5_inj' depends on axioms: [propext, Quot.sound]
+'cmul7_inj' depends on axioms: [propext, Quot.sound]
+'img_I1_ne_I2' does not depend on any axioms
+'b1_I1I2' depends on axioms: [propext, Quot.sound]
+'b1_I1I3' depends on axioms: [propext, Quot.sound]
+'b1_I2I3' depends on axioms: [propext, Quot.sound]
+'b1_I1I4' depends on axioms: [propext, Quot.sound]
+'b1_I2I4' depends on axioms: [propext, Quot.sound]
+'b1_I3I4' depends on axioms: [propext, Quot.sound]
+'b1_I14_collision_witness' does not depend on any axioms
+'b1_I14_collision_values' does not depend on any axioms
+'sig1_def' does not depend on any axioms
+'sig2_def' does not depend on any axioms
+'cmul5_binv5' does not depend on any axioms
+'d3_classify' depends on axioms: [propext, Quot.sound]
+'d3_unique_same_sigma' depends on axioms: [propext, Quot.sound]
+'d3_27_repr' does not depend on any axioms
+'d3_27_img_nodup' does not depend on any axioms
+'d3_27_h_nodup' does not depend on any axioms
+'d3_27_full_nodup' does not depend on any axioms
+'d3_27_count' does not depend on any axioms
+'d3_28_repr' does not depend on any axioms
+'d3_28_img_nodup' does not depend on any axioms
+'d3_28_h_nodup' does not depend on any axioms
+'d3_28_full_nodup' does not depend on any axioms
+'d3_28_count' does not depend on any axioms
+'d3_28_exc_full_nodup' does not depend on any axioms
+'d3_28_exc_preimage' does not depend on any axioms
+'d3_29_repr' does not depend on any axioms
+'d3_29_img_nodup' does not depend on any axioms
+'d3_29_h_nodup' does not depend on any axioms
+'d3_29_full_nodup' does not depend on any axioms
+'d3_29_count' does not depend on any axioms
+'d3_30_repr' does not depend on any axioms
+'d3_30_img_nodup' does not depend on any axioms
+'d3_30_h_nodup' does not depend on any axioms
+'d3_30_full_nodup' does not depend on any axioms
+'d3_30_count' does not depend on any axioms
+'d3_30_exc_full_nodup' does not depend on any axioms
+'d3_30_exc_preimage' does not depend on any axioms
+'d3_31_repr' does not depend on any axioms
+'d3_31_img_nodup' does not depend on any axioms
+'d3_31_h_nodup' does not depend on any axioms
+'d3_31_full_nodup' does not depend on any axioms
+'d3_31_count' does not depend on any axioms
+'d3_32_repr' does not depend on any axioms
+'d3_32_img_nodup' does not depend on any axioms
+'d3_32_h_nodup' does not depend on any axioms
+'d3_32_full_nodup' does not depend on any axioms
+'d3_32_count' does not depend on any axioms
+'d3_32_exc_full_nodup' does not depend on any axioms
+'d3_32_exc_preimage' does not depend on any axioms
+'d3_33_repr' does not depend on any axioms
+'d3_33_img_nodup' does not depend on any axioms
+'d3_33_h_nodup' does not depend on any axioms
+'d3_33_full_nodup' does not depend on any axioms
+'d3_33_count' does not depend on any axioms
+'d3_34_repr' does not depend on any axioms
+'d3_34_img_nodup' does not depend on any axioms
+'d3_34_h_nodup' does not depend on any axioms
+'d3_34_full_nodup' does not depend on any axioms
+'d3_34_count' does not depend on any axioms
+'d3_34_exc_full_nodup' does not depend on any axioms
+'d3_34_exc_preimage' does not depend on any axioms
+'d3_35_repr' does not depend on any axioms
+'d3_35_img_nodup' does not depend on any axioms
+'d3_35_h_nodup' does not depend on any axioms
+'d3_35_full_nodup' does not depend on any axioms
+'d3_35_count' does not depend on any axioms
+'sig1_def' does not depend on any axioms
+'sig2_def' does not depend on any axioms
+'cmul5_binv5' does not depend on any axioms
+'d3_classify' depends on axioms: [propext, Quot.sound]
+'d3_unique_same_sigma' depends on axioms: [propext, Quot.sound]
+'d3_27_repr' does not depend on any axioms
+'d3_27_full_nodup' does not depend on any axioms
+'d3_28_repr' does not depend on any axioms
+'d3_28_full_nodup' does not depend on any axioms
+'d3_28_exc_full_nodup' does not depend on any axioms
+'d3_28_exc_preimage' does not depend on any axioms
+'d3_34_repr' does not depend on any axioms
+'d3_34_full_nodup' does not depend on any axioms
+'d3_34_exc_full_nodup' does not depend on any axioms
+'d3_34_exc_preimage' does not depend on any axioms
+'c5_data_anchors' does not depend on any axioms
+'c5_rec_all' does not depend on any axioms
+'c5_diff_c1type' does not depend on any axioms
+'char_poly_factor' depends on axioms: [propext]
+'rec_coeffs_match_char_poly' does not depend on any axioms
+'c5_data_anchors' does not depend on any axioms
+'c5_rec_all' does not depend on any axioms
+'c5_diff_c1type' does not depend on any axioms
+'char_poly_factor' depends on axioms: [propext]
+'rec_coeffs_match_char_poly' does not depend on any axioms
+/tmp/tmp.PSsgPkvmqJ:69:14: warning: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Int.mul_comm, int_mul_left_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.PSsgPkvmqJ:69:43: warning: This simp argument is unused:
+  int_mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cmul, Prod.mk.injEq, Int.mul_comm, Int.add_comm, Int.add_assoc, int_add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'no_zero_divisors' depends on axioms: [propext, Quot.sound]
+'halve_step' depends on axioms: [propext, Quot.sound]
+'table64' depends on axioms: [propext]
+'norm_aniso' depends on axioms: [propext, Quot.sound]
+'mul_left_cancel' depends on axioms: [propext, Quot.sound]
+'no_zero_divisors' depends on axioms: [propext, Quot.sound]
+'halve_step' depends on axioms: [propext, Quot.sound]
+'table64' depends on axioms: [propext]
+'norm_aniso' depends on axioms: [propext, Quot.sound]
+'mul_left_cancel' depends on axioms: [propext, Quot.sound]
+'chainB20_sum' depends on axioms: [propext, Quot.sound]
+'chainB20_bound' depends on axioms: [propext, Quot.sound]
+'chainB22a_sum' depends on axioms: [propext, Quot.sound]
+'chainB22b_sum' depends on axioms: [propext, Quot.sound]
+'chainB22_min' depends on axioms: [propext, Quot.sound]
+'chainA20a_sum' depends on axioms: [propext, Quot.sound]
+'chainA20b_sum' depends on axioms: [propext, Quot.sound]
+'chainA20_min' depends on axioms: [propext, Quot.sound]
+'chainA22b_sum' depends on axioms: [propext, Quot.sound]
+'chainA22b_bound' depends on axioms: [propext, Quot.sound]
+'chainB000_sum' depends on axioms: [propext, Quot.sound]
+'chainB000_bound' depends on axioms: [propext, Quot.sound]
+'chainB110a_sum' depends on axioms: [propext, Quot.sound]
+'chainB110a_min_1' depends on axioms: [propext, Quot.sound]
+'chainB110a_min_2' depends on axioms: [propext, Quot.sound]
+'chainA001a_sum' depends on axioms: [propext, Quot.sound]
+'chainA001a_min_1' depends on axioms: [propext, Quot.sound]
+'chainA001a_min_2' depends on axioms: [propext, Quot.sound]
+'chainA010a_sum' depends on axioms: [propext, Quot.sound]
+'chainA010a_min_1' depends on axioms: [propext, Quot.sound]
+'chainB101a_sum' depends on axioms: [propext, Quot.sound]
+'chainB101a_min_1' depends on axioms: [propext, Quot.sound]
+'chainA111_bound' depends on axioms: [propext, Quot.sound]
+'chainB0000_sum' depends on axioms: [propext, Quot.sound]
+'chainB0000_bound' depends on axioms: [propext, Quot.sound]
+'chainB1101_sum' depends on axioms: [propext, Quot.sound]
+'chainB1101c_sum' depends on axioms: [propext, Quot.sound]
+'chainB1101_min_3' depends on axioms: [propext, Quot.sound]
+'chainA0010_sum' depends on axioms: [propext, Quot.sound]
+'chainA0010c_sum' depends on axioms: [propext, Quot.sound]
+'chainA0010_min_1' depends on axioms: [propext, Quot.sound]
+'chainA0010_min_2' depends on axioms: [propext, Quot.sound]
+'chainA0010_min_3' depends on axioms: [propext, Quot.sound]
+'chainA0111_sum' depends on axioms: [propext, Quot.sound]
+'chainA0111_bound' depends on axioms: [propext, Quot.sound]
+'pair_super' depends on axioms: [propext, Quot.sound]
+'wgt_pair_mono' depends on axioms: [propext, Quot.sound]
+'prune_necessity' depends on axioms: [propext, Quot.sound]
+'pair_super' depends on axioms: [propext, Quot.sound]
+'wgt_pair_mono' depends on axioms: [propext, Quot.sound]
+'prune_necessity' depends on axioms: [propext, Quot.sound]
+'pair_super' depends on axioms: [propext, Quot.sound]
+'pair_super_odd' depends on axioms: [propext, Quot.sound]
+'no_prune_all_prefixes' depends on axioms: [propext, Quot.sound]
+'top_pair_binary' depends on axioms: [propext, Quot.sound]
+'top_pair_forcing' depends on axioms: [propext, Quot.sound]
+'pair_super' depends on axioms: [propext, Quot.sound]
+'pair_super_odd' depends on axioms: [propext, Quot.sound]
+'no_prune_all_prefixes' depends on axioms: [propext, Quot.sound]
+'top_pair_binary' depends on axioms: [propext, Quot.sound]
+'top_pair_forcing' depends on axioms: [propext, Quot.sound]
+== [extra] T0pi_gap.lean SKIPPED: Mathlib not resolvable in current environment ==
+    (set LEAN_PATH to mathlib4 build lib dirs and use toolchain >= 4.37.0-rc1)
+== All checks passed ==

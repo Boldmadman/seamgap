@@ -1,0 +1,25 @@
+== T0pi_swap_chain_a2_probe.lean 并入回执（R2 第二十轮，2026-12-12）==
+
+内容：借位链 a=2 续链八链（十 completion）Lean 定形。
+  - 六条链 completion 唯一：B20 / B21a / B21b / A21 / A22a / A22b；
+  - 两条链恰两个 completion：B22（B22a/B22b）、A20（A20a/A20b），
+    与 borrow_chain_a2_receipt.txt N=24 观测一致；
+  - 十条链和恒等式 δ = c·5^(N−14)，常数 c 逐一为：
+      B20  703463166   B21a 2900728791  B21b 2988619416
+      B22a 303072541   B22b 5137056916
+      A20a 966458709   A20b 5800443084
+      A21  3114896209  A22a 3202786834  A22b 5400052459
+    全部 0 < c < 5^14 = 6103515625，故 δ ∈ (0, w_0) 对一切 N ≥ 16；
+  - min-δ 裁决定理 chainB22_min / chainA20_min（V3 在 a=2 实例）。
+
+ε 向量 N 无关性：extract_a2_chains.py（六条唯一链，N=14..30 步长 2 逐位
+一致）+ extract_a2_multi.py（B11/A00 双 completion 集合，N=16..32 逐位一致）。
+
+编译：Lean 4.36.0 纯 core，28 定理零 sorry，编译 5.35s 零输出。
+公理审计：28 条定理全部 [propext] 或 [propext, Quot.sound]，零 Classical.choice。
+
+并入：verify.sh 扩至 21 编译步 + 公理审计步（tmp21），全量复跑 EXIT=0、
+21 OK、All checks passed（本回执同日生成）。
+
+意义：a≤1（第八轮六链）+ a=2（本轮十 completion）后，借位链闭式终止覆盖
+扩展到 a≤2；a≥3 续链仍为逐对强制交换的归纳结构（研究级，逐晚推进）。

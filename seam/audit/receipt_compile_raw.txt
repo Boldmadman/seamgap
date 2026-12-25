@@ -1,0 +1,8 @@
+'rep1_digit' depends on axioms: [propext]
+'rep_shift0' depends on axioms: [propext, Quot.sound]
+'rep_le_Rmax' depends on axioms: [propext, Quot.sound]
+'Rmax_rep' depends on axioms: [propext, Quot.sound]
+'rep1_iff' depends on axioms: [propext, Quot.sound]
+'def_pos' depends on axioms: [propext, Quot.sound]
+'gap_le' depends on axioms: [propext, Quot.sound]
+'gap_attain' depends on axioms: [propext, Quot.sound]

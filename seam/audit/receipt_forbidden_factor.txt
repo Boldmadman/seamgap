@@ -1,0 +1,38 @@
+回执：禁止因子刻画 Lean 探针（T0pi_forbidden_factor_probe.lean）
+日期：2026-12-10（R2 第八轮 Lean 化，三探针之三）
+
+== 编译验证 ==
+命令：LEAN_NUM_THREADS=1 lean T0pi_forbidden_factor_probe.lean
+（环境：Lean 4.36 纯 core，无 Mathlib，ELAN_HOME=$HOME/.elan）
+结果：EXIT=0，零 sorry，零 Classical.choice，零错误零警告。
+
+公理审计（#print axioms，8 定理全部干净）：
+  'trim4_append' / 'hasF5_append' / 'good_append' / 'good_append_true' /
+  'good_append_false'：仅 [propext, Quot.sound]
+  'admCount_seq' / 'admCount_tribonacci' / 'neg_control'：零公理（纯 decide）
+
+== 核心构造 ==
+1. isF5 / hasF5 / good：5 位禁止因子（00001 与 11110）递归识别，
+   hasF5 (a :: t) = isF5 (a :: t.take 4) || hasF5 t（以当前位开头的窗口）。
+2. trim4：末 4 位截取（模式匹配定义）；追加不变性
+   trim4 (s ++ [b]) = trim4 (trim4 s ++ [b])（归纳 + 长度分叉）。
+3. 关键引理 hasF5_append：hasF5 (s ++ [b]) = hasF5 s || isF5 (trim4 s ++ [b])
+   ——追加一位后新窗口只有以新位结尾的那一个。证明分长度 <4 / ≥4 两支，
+   take 用 List.take_append + take_of_length_le 收口。
+4. 追加规则（主结论）：
+   good (s ++ [true]) = good s && 末 4 位 ≠ 0000；
+   good (s ++ [false]) = good s && 末 4 位 ≠ 1111。
+   即封口窗口 00001 / 11110 恰在末 4 位全同追加位时生成。
+5. 计数：allBools 末尾追加生成 2^p 词，admCount p = 末位为 1 的容许词数。
+   decide 数值验证：admCount 1..8 = 1,2,4,8,15,28,52,96，
+   且 p=5..8 满足 tribonacci+1 递推 f(p)=f(p−1)+f(p−2)+f(p−3)+1。
+
+== 阴性对照 ==
+neg_control：不筛末位时 p=5 全部容许词 30 ≠ admCount 5 = 15
+（末位筛选 σ_p = 1 不可省略）。
+
+== 与 Python 原型对应 ==
+mult_law_missing.py 第八轮：禁止因子刻画 H_p ⟺ σ 含 00001 或 11110；
+计数恒等式 f(p) = Σ g(n)（tribonacci）。与 mult 律对应：
+mult(8)=8=f(4)、mult(10)=15=f(5)、mult(12)=28=f(6)、mult(14)=52=f(7)、
+mult(16)=96=f(8)，逐一等于 admCount p（见文件头注释）。

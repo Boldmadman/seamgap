@@ -1,0 +1,54 @@
+回执：plastic 闭式 Lean 探针（T0pi_plastic_closed_form_probe.lean）
+日期：2026-12-10（R2 第十轮 Lean 化，探针四）
+
+== 编译验证 ==
+命令：LEAN_NUM_THREADS=1 lean T0pi_plastic_closed_form_probe.lean
+（环境：Lean 4.36 纯 core，无 Mathlib，ELAN_HOME=$HOME/.elan）
+结果：EXIT=0，零 sorry，零错误零警告。
+
+公理审计（#print axioms，55 定理全部干净）：
+  零公理（49 条，全部 decide/rfl 数值定理）：
+    pow_one_eq_beta（POW 1 = BETA）、pow_two_eq（POW 2 = (0,0,1)）、
+    pow_five_sub_four（β⁵−β⁴=1）、width_inv3（β³·(β²−β)=1，宽度=β^{−3}）、
+    witness_L_3..24、witness_R_3..24（44 条端点数字见证）、
+    neg_control_nonunique（阴性对照）
+  仅 [propext]（2 条）：tmul_beta_eq_mulB、triple_ext
+  仅 [propext, Quot.sound]（6 条）：mulB_sub、uEnd_succ、
+    u_succ_eq_beta_mul_v、v_succ_eq_add_width、v_succ_combined、gap_width
+  无 Classical.choice，无 sorryAx。
+
+== 核心构造 ==
+1. Triple = Int × Int × Int 表示 ℤ[β]：β³=β+1 规约下的精确三元组算术
+   （tadd/tsub 分量式；tmul 按 β³=β+1、β⁴=β+β² 展开）。
+2. mulB：乘 β 分量式 β·(c0,c1,c2)=(c2, c0+c2, c1)；tmul_beta_eq_mulB
+   证明其与 tmul BETA x 一致（cases + simp + omega）。
+3. POW n = β^n（mulB 迭代）；uEnd N = β^{N+1}−β²，vEnd N = β^{N+1}−β。
+4. 端点动力学（对应 Python Q3 递推）：
+   - uEnd_succ：β^{N+2}−β² = β·(β^{N+1}−β)（rw [mulB_sub] 后 rfl，
+     依赖 POW (N+2) = mulB (POW (N+1)) 的定义展开）；
+   - u_succ_eq_beta_mul_v：u_{N+1} = β·v_N（数字词左移一位）；
+   - v_succ_eq_add_width：v_{N+1} = u_{N+1} + (β²−β)（triple_ext 分量式
+     + simp 展开 + omega）；
+   - v_succ_combined：v_{N+1} = β·v_N + (β²−β)。
+5. gap_width：v_N − u_N = β²−β 对所有 N 成立；width_inv3：β³·(β²−β)=1，
+   即宽度 = β^{−3}（与 β⁵−β⁴=1 一致）。
+6. 44 条端点数字见证（N=3..24）：evalW 小端数字词（表头 = β^0 系数，
+   d::t ⇒ d + β·evalW t）逐一 decide 验证 L=β^{N+1}−β² 与 R=β^{N+1}−β
+   均为 {β^0..β^N} 的 0/1 子集和（对应 Python Q1 精确恒等式）。
+
+== 阴性对照 ==
+neg_control_nonunique：evalW [0,0,0,1,0] = evalW [1,1,0,0,0]（均 = β³ = 1+β）
+且两词不等——β³=β+1 蕴含 ℤ[β] 表示不唯一，故最大 gap 端点数字词须取
+lex-max 规范词；表示唯一性陈述不在本骨架内断言（留待规范词理论）。
+
+== 与 Python 原型对应 ==
+plastic_closed_form.py 第十轮：Q1 端点子集和恒等式（witness_* 逐层对应）、
+Q3 递推 u_{N+1}=β·v_N、v_{N+1}=u_{N+1}+(β²−β)（uEnd_succ / v_succ_eq_add_width）、
+宽度 β^{−3}（width_inv3）、β⁵−β⁴=1（pow_five_sub_four）。
+Q2 区间空性与 Q4 起始层依赖 mpf + Pisot 刚性下界（|x| ≥ (1−√(1/β))²），
+留在 Python 侧，未入 Lean。
+
+== 已知限制 ==
+- 见证仅覆盖 N=3..24（Python 枚举范围）；一般 N 的端点词通项
+  （(10000)^∞ 锚定 + 低阶修正块）未形式化，属后续归纳探针。
+- 区间空性（Q2）未入 Lean：需要有序域上的刚性下界论证。

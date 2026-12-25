@@ -1,0 +1,41 @@
+回执：计数器语法 Lean 探针（T0pi_counter_grammar_probe.lean）
+日期：2026-12-10（R2 第六轮 Lean 化，三探针之二）
+
+== 编译验证 ==
+命令：LEAN_NUM_THREADS=1 lean T0pi_counter_grammar_probe.lean
+（环境：Lean 4.36 纯 core，无 Mathlib，ELAN_HOME=$HOME/.elan）
+结果：EXIT=0，零 sorry，零 Classical.choice（仅 6 条 if_pos/if_neg deprecation
+警告，无错误）。
+
+公理审计（#print axioms，11 定理全部干净，仅 [propext, Quot.sound]）：
+  'gapN_succ'：gap 递推 25Δ_{j+1} = 81Δ_j（公比 81/25）
+  'sumG_bound'：超递增缩放形式 25·S p < 9·81^p（步进 450 < 729）
+  'sumD_eq'：实际/缩放换算 sumD N p = 4·5^{N−2p}·S p
+  'sumD_lt_gap'：超递增 Σ_{j≤p} Δ_j < Δ_{p+1}
+  'cs_le_sumD'：计数器顶点和不超过 gap 和
+  'cs_mono'：cs 对 V 严格单调（顶位分岔）
+  'bitVal_even' 'bitVal_odd' 'bitVal_zero_even' 'bitVal_zero_odd'：
+      位值四引理（偶/奇 × 高位/第 0 位）
+  'carry_structure'：二进制 +1 进位结构定理（尾段 1 全变 0、
+      首个 0 变 1、高位不变）
+
+== 核心构造 ==
+1. gapN N j = 4·9^{2j−1}·5^{N−2j}（= w_{2j} − w_{2j−1}）；递推与超递增
+   全部归约到幂运算的 pow_add/pow_mul 拆分 + ac_rfl。
+2. cs N p V 递归定义：第 j 位为 1 则加 Δ_{j+1}，余位递归 V % 2^p。
+   cs_mono 证明分三支：双低（递归）、顶位分岔（V 顶位 0、V' 顶位 1，
+   用 cs_le_sumD + sumD_lt_gap 夹出 gap）、双高（递归）。
+3. Classical.choice 消除（本轮收尾）：原 cs_mono 三处使用
+   Nat.div_lt_of_lt_mul（依赖 Classical.choice）。替换为纯 core 辅助引理
+   div_eq_one_of_lt（V ∈ [k,2k) → V/k = 1）：证明用 Nat.exists_eq_add_of_le
+   把 V 写成 k + m，再 Nat.add_div_left（(z+x)/z = x/z+1，仅 [propext]）
+   + Nat.div_eq_of_lt 收口。注意 k·(V/k) 对 omega 是非线性项，
+   div_add_mod + omega 直证不可行，必须走加法分解。
+
+== 阴性对照 ==
+无独立阴性定理（本探针为结构性刻画，阴性对照由探针三的计数恒等式
+交叉承担：若 cs 轨迹非计数器，计数序列将偏离 tribonacci+1）。
+
+== 与 Python 原型对应 ==
+mult_law_grammar.py 第六轮：模式序列 = 二进制 +1 计数器轨迹。
+gap 闭式、递推公比 81/25、超递增步进 50 < 81、进位结构逐一对应。

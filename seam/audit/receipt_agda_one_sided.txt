@@ -1,0 +1,63 @@
+回执：Agda 单边无缝探针完整移植（第四验证器落地）
+日期：2026-12-08
+执行：经「开工」决定后本轮完成移植与验证
+
+环境
+- Agda 2.6.3 + stdlib 1.7.3（apt，安装与库注册方法同 receipt_agda_smoke.txt；
+  本轮环境重置后已重装并重建库注册，stdlib 接口缓存编译约 20 分钟后秒级复验）
+- 编译命令：agda T0pi_one_sided_probe_agda.agda（EXIT=0 即全部命题成立）
+
+探针：T0pi_one_sided_probe_agda.agda（{-# OPTIONS --safe #-}，零 postulate）
+移植对象：T0pi_one_sided_probe.lean（单边无缝定理 nogap/nooverlap + 精确缝传递
+exact_seams_trans + seam-iff 对接推论）
+约定：Lean 版 b 个数码 d 0…d(b-1)、b-1 条缝；Agda 版记缝数 k = suc k'，
+数码 d 0…d(suc k')，逐条对应。
+
+结构（四节）
+- §0 基础引理：↑suc 嵌入、cast-mul、rot、shuf、shuf2 四项重排、gap-step、
+  cancel-sub、sum-split-pos/neg，另加两个 Agda 特有辅助：dec-case（Dec 分情形
+  组合子，--safe 下扩展 λ 需显式类型）与 ≤-pred（suc m ≤ suc n → m ≤ n，ℕ 序
+  需限定名防 ℤ 序遮蔽）
+- §1 前缀和：sumF、gapSum、sumF+、sumF≤、sumF-neg、sumF≥、≤0-sum0-each、
+  sum=c-each、sum-zero-all、sum-zero-except
+- §2 主定理一：nogap（单边无缝：只需 (b−1)·g_i ≤ M 对所有 i，允许重叠，推出
+  数码等差）与 nooverlap（单边不重叠对偶方向）
+- §3 主定理二：exact-trans（除第 j 条缝外全部精确则第 j 条也精确，b−2 不可能）
+- §4 seam-iff-cor：与双向夹逼（seam_iff_arith）的对接推论
+
+结果
+- 编译 EXIT=0，全部命题通过，纯 core（--safe 模式）。
+- 阴性对照一：假命题 ∀ z → z ≡ +0 的 refl 证明被拒（EXIT=42），检查器真实把关。
+- 阴性对照二：--safe 下 postulate 被明确拒绝（"Cannot postulate evil with safe
+  flag"，EXIT=42）——零 postulate 是 --safe 的机制保证，非仅约定。
+- 仅有 Cubical Agda 兼容性警告（stdlib 的 Relation/Nullary.agda、
+  Data/Nat/Properties.agda、Data/List/Membership/* 的 recompute 在 transport 下
+  不计算），对纯 MLTT 使用无影响，与冒烟轮一致。
+
+移植坑点（Lean→Agda 语义差异，均已修复并复验）
+1. `i < k` 展开为 `suc i ≤ k`：递归假设从 `i < k` 升格为 `i < suc k` 需 ≤-step
+   （非 s≤s，方向相反）；末项 `k < suc k` 即 ℕ 的 ≤-refl，须写限定名
+   Data.Nat.Properties.≤-refl，否则被 ℤ 的 ≤-refl 遮蔽。
+2. subst 方向：subst P eq x 中 eq : a ≡ b、x : P a、结果 P b。sumF≥ 的对偶链、
+   hδi（g i ≡ M 的和改写）、yes 分支按下标改写（subst (λ v → f v ≡ +0)
+   (sym i≡k) hfk）均需显式 sym。
+3. --safe 下 `case … of λ where` 不可用且内联模式 λ 无法推断类型：改用顶层
+   dec-case 组合子与 ≤-pred 辅助引理。
+4. ℕ/ℤ 同名引理遮蔽：≤-refl、≤-pred 等处 ℕ 序须写 Data.Nat 限定名。
+5. stdlib 语义差异：+-assoc 方向与直觉相反（(x+y)+z ≡ x+(y+z)）；
+   *-distribʳ-+ 乘数在右；neg-distribʳ-* x y : -(x*y) ≡ x*(-y)；
+   Irreflexive 是 ∀{x y} → x ≡ y → ¬(x < y)，故 <-irrefl (i≡k) hi 直接可用，
+   无需 subst。
+6. nogap 的 *-cancelʳ-≡ 依赖 `+ suc k' ≢ +0` 的构造子不相交性，`λ ()` 直接通过。
+
+跨验证器矩阵（单边无缝探针）
+- Lean 4.36（纯 core，零 sorry）：✅
+- Coq 8.18.0：✅（receipt_coq_one_sided.txt）
+- Z3 5.5.0（判据参数空间扫描）：✅
+- Agda 2.6.3（本轮，--safe 零 postulate）：✅
+- Isabelle/HOL：未启用
+
+范围声明
+- 本轮完成单边无缝探针完整移植与验证；缺陷分类探针（T0pi_defect_classification）
+  仍未移植 Agda，Isabelle/HOL 仍未启用。
+- 待定：两探针（Lean 版单边 + 缺陷分类）并入 repo_seamless_radix_lean4 事宜不变。

@@ -1,0 +1,231 @@
+{
+ "A_theorem_check": {
+  "b=2": {
+   "seamless_and_not_arith": "unsat",
+   "arith_and_not_seamless": "unsat"
+  },
+  "b=3": {
+   "seamless_and_not_arith": "unsat",
+   "arith_and_not_seamless": "unsat"
+  },
+  "b=4": {
+   "seamless_and_not_arith": "unsat",
+   "arith_and_not_seamless": "unsat"
+  },
+  "b=5": {
+   "seamless_and_not_arith": "unsat",
+   "arith_and_not_seamless": "unsat"
+  },
+  "b=6": {
+   "seamless_and_not_arith": "unsat",
+   "arith_and_not_seamless": "unsat"
+  }
+ },
+ "B_one_sided": {
+  "b=2": {
+   "nogap_and_not_arith": "unsat",
+   "nooverlap_and_not_arith": "unsat"
+  },
+  "b=3": {
+   "nogap_and_not_arith": "unsat",
+   "nooverlap_and_not_arith": "unsat"
+  },
+  "b=4": {
+   "nogap_and_not_arith": "unsat",
+   "nooverlap_and_not_arith": "unsat"
+  },
+  "b=5": {
+   "nogap_and_not_arith": "unsat",
+   "nooverlap_and_not_arith": "unsat"
+  },
+  "b=6": {
+   "nogap_and_not_arith": "unsat",
+   "nooverlap_and_not_arith": "unsat"
+  }
+ },
+ "C_IIIa": {
+  "v=-10": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-9": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-8": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-7": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-6": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-5": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-4": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-3": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-2": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=-1": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=0": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=1": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=2": {
+   "exact": true,
+   "nogap": true,
+   "nooverlap": true
+  },
+  "v=3": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=4": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=5": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=6": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=7": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=8": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=9": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=10": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=11": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=12": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=13": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=14": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=15": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=16": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=17": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=18": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=19": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  },
+  "v=20": {
+   "exact": false,
+   "nogap": false,
+   "nooverlap": false
+  }
+ },
+ "D_spectrum_b3": {
+  "total": 1331,
+  "exact_seam_counts": {
+   "2": 61,
+   "0": 1270
+  },
+  "sum_delta_violations": 0
+ },
+ "D_spectrum_b4": {
+  "total": 14641,
+  "exact_seam_counts": {
+   "3": 41,
+   "0": 13418,
+   "1": 1182
+  },
+  "sum_delta_violations": 0
+ },
+ "D_spectrum_b5": {
+  "total": 30000,
+  "exact_seam_counts": {
+   "4": 10,
+   "0": 27358,
+   "2": 435,
+   "1": 2197
+  },
+  "sum_delta_violations": 0
+ },
+ "D_elapsed_s": 75.3
+}
