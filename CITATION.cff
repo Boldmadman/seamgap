@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using these metadata."
+type: software
+title: "seamgap: seamless radix systems, τ0π invariants, and Z3 clock-model scaling data"
+abstract: >-
+  Three independent research records kept in one public repository.
+  seam/: a machine-verified algebraic criterion for seamlessness in
+  non-standard radix systems, with a Lean 4 formalization (pure core, zero
+  sorry), Coq / Agda / Z3 cross-verification, and a LaTeX paper.
+  inv/: Lean 4 formalization of the τ0π five invariants (three-state algebra,
+  closure, invertibility, change of base, IV-2 jump rule, VI-1 duality,
+  P1/P2 sweep kernels).
+  gap/: pre-registered Monte Carlo runs and verdict records for finite-size
+  and deconfinement scaling in the Z3 clock model.
+authors:
+  - name: "Boldmadman"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/Boldmadman/seamgap"
+url: "https://github.com/Boldmadman/seamgap"
+keywords:
+  - non-standard radix systems
+  - seamless covering
+  - iterated function systems
+  - arithmetic progression
+  - beta-expansions
+  - gap measure
+  - defect classification
+  - Lean 4
+  - formal verification
+  - interactive theorem proving
+  - three-state algebra
+  - Potts model
+  - finite-size scaling
+  - Monte Carlo
