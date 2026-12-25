@@ -16,6 +16,12 @@ authors:
   - name: "Boldmadman"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25629214"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25629215"
+    description: "Version 1.0.0 DOI"
+
 license: "MIT OR Apache-2.0"
 repository-code: "https://github.com/Boldmadman/seamgap"
 url: "https://github.com/Boldmadman/seamgap"

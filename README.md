@@ -1,5 +1,7 @@
 # seamgap
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629214.svg)](https://doi.org/10.5281/zenodo.25629214)
+
 Three independent research lines by **Boldmadman**, kept in one repository.
 
 | Directory | Line | What is inside |
@@ -69,8 +71,9 @@ gap/
 ## Citation
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff) (CFF 1.2.0); GitHub
-shows a "Cite this repository" entry from it. A Zenodo DOI will be attached
-to the first tagged release and added here.
+shows a "Cite this repository" entry from it. The archived release is on
+Zenodo: version 1.0.0 DOI [`10.5281/zenodo.25629215`](https://doi.org/10.5281/zenodo.25629215)
+(all versions: [`10.5281/zenodo.25629214`](https://doi.org/10.5281/zenodo.25629214)).
 
 ## License
 
