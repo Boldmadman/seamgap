@@ -881,9 +881,17 @@ $\varepsilon$-form of the limit law (\texttt{T0pi\_limit\_eps.lean}), and the
 defect classification and threshold
 (\texttt{T0pi\_defect\_classification\_probe.lean}), and the permanent-gap
 criterion for the Erd\H{o}s--Jo\'o--Komornik spectrum
-(\texttt{T0pi\_permanent\_gap\_probe.lean}). Beyond Lean, Coq
-(independent re-proofs, zero axioms) and Agda (safe-mode re-proofs) re-prove
-the one-sided criterion and the defect classification. Z~3---an SMT solver,
+(\texttt{T0pi\_permanent\_gap\_probe.lean}). Two auxiliary Lean files go
+beyond the pure-core axiom face: the bridge lemma
+\texttt{T0piBridge.seam\_weak\_iff} in \texttt{T0pi\_bridge.lean} (pure core)
+uses \textsf{Classical.choice} in addition to \textsf{propext} and
+\textsf{Quot.sound}, and the Mathlib file \texttt{T0pi\_gap.lean} (the
+gap-formula corollary) uses \textsf{Classical.choice} for the real-number
+layer; no theorem listed above depends on either file. Beyond Lean, Coq
+(independent re-proofs, zero axioms) re-proves the one-sided theorems and the
+defect classification, while Agda (safe-mode re-proof, no postulates)
+re-proves the one-sided theorems; both are independent re-formalizations of
+those named statements, not translations of the Lean proof terms. Z~3---an SMT solver,
 used for bounded exhaustive parameter scans and counterexample search rather
 than for universal proof---was run over $(\beta, m, n)$ grids and
 defect-vector satisfiability instances, including the

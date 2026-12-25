@@ -4,7 +4,7 @@ Two independent research lines by **Boldmadman**, kept in one repository.
 
 | Directory | Line | What is inside |
 |---|---|---|
-| [`seam/`](seam/) | Seamless radix systems — algebraic criterion and gap measure | Paper (source + PDF), 27 Lean 4 source files (pure core, zero `sorry`), Coq/Agda/Z3 cross-verification, audit receipts |
+| [`seam/`](seam/) | Seamless radix systems — algebraic criterion and gap measure | Paper (source + PDF), 28 Lean 4 source files (27 pure core + 1 Mathlib, zero `sorry`), Coq/Agda/Z3 cross-verification, audit receipts |
 | [`gap/`](gap/) | Finite-size and deconfinement scaling in the Z₃ clock (= q = 3 Potts) model | Pre-registered Monte Carlo runs, analysis and reconciliation records, partial data, one Lean 4 skeleton |
 
 The two lines share no theorems. `seam/` is a formal-mathematics package
@@ -38,7 +38,7 @@ cd gap && ./verify.sh
 
 ```
 seam/
-  T0pi_*.lean            29 Lean 4 files (26 pure core + 1 Mathlib bridge + 1 gap formula + 1 draft)
+  T0pi_*.lean            28 Lean 4 files (27 pure core + 1 Mathlib file T0pi_gap.lean)
   verify.sh              one-shot compile + #print axioms audit
   crossverifier/         Coq / Agda re-proofs, Z3 parameter scans
   audit/                 compile receipts, kernel-replay receipts (paranoid, lean4lean, nanoda)

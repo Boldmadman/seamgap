@@ -31,6 +31,8 @@ What the Lean files cover:
 - defect-vector classification: realizable over ℤ iff Σδ = 0 and δᵢ ≡ δⱼ
   (mod *b* − 1); over ℚ Σδ = 0 suffices; exactly *b* − 2 exact seams force an
   arithmetic progression, and the threshold is sharp;
+- a permanent-gap criterion for the Erdős–Joó–Komornik spectrum
+  (`T0pi_permanent_gap_probe.lean`);
 - a family of algebraic "probe" files on the plastic number *β* (β³ = β + 1)
   — exchange/borrow chains, counter grammar, forbidden factors, quartic/cubic
   class structure, seed-collision shifts, ℤ[β] having no zero divisors, and
@@ -38,22 +40,50 @@ What the Lean files cover:
 
 ## Verification status
 
-- Toolchain: **Lean 4.36.0**, pure core (no Mathlib) for 26 of the 27 source
+- Toolchain: **Lean 4.36.0**, pure core (no Mathlib) for 27 of the 28 source
   files; `T0pi_gap.lean` needs Mathlib (verified with mathlib4 @ 98f373553 on
-  Lean 4.37.0-rc1). `verify.sh` compiles 25 of them plus the Mathlib file;
+  Lean 4.37.0-rc1). `verify.sh` compiles 26 of them plus the Mathlib file;
   `T0pi_limit_eps.lean` compiles standalone under the same toolchain
   (`lean T0pi_limit_eps.lean`).
-- Axioms: `propext`, `Quot.sound` only; the Mathlib bridge file additionally
-  uses `Classical.choice`. **Zero `sorry`, zero custom axioms, no
-  `native_decide`.**
-- Independent kernel replay receipts for all 26 pure-core modules are in
+- Axioms: every pure-core theorem depends only on `propext` and/or
+  `Quot.sound`, with one exception: `T0piBridge.seam_weak_iff` (the
+  sum-squeeze bridge lemma in `T0pi_bridge.lean`) additionally uses
+  `Classical.choice`. The main criterion theorems do not depend on it:
+  `third_digit_unique` uses only `propext`, and `cover_iff_two`,
+  `seam_iff_arith`, `arith_seamless`, `third_digit_seam`,
+  `T0piBridge.seam_iff_arith_uncond` use only `propext` and `Quot.sound`.
+  The single Mathlib file, `T0pi_gap.lean` (gap-formula corollary), uses
+  `Classical.choice` for the real-number layer via Mathlib's standard
+  lemmas; no criterion file imports it. **Zero `sorry`, zero custom axioms,
+  no `native_decide`.**
+- Independent kernel replay receipts for the pure-core modules are in
   `audit/v2_receipts/` (Lean paranoid kernel, lean4lean kernel, nanoda
   kernel — each "accepts the solution"). The replay driver is
   `audit/run_v2_batch.sh`; the large exported proof terms
   (`audit/v2_exports/`, ~130 MB) are not shipped.
-- Cross-verification in `crossverifier/`: Coq 8.18.0 re-proofs (one-sided and
-  defect classification), an Agda 2.6.3 safe-mode re-proof (one-sided), Z3
-  parameter scans, and exact-rational max-gap checks (`verify_maxgap.py`).
+- Cross-verification in `crossverifier/`: Coq 8.18.0 re-proofs, an Agda
+  2.6.3 safe-mode re-proof, Z3 bounded parameter scans, and exact-rational
+  max-gap checks (`verify_maxgap.py`). What is covered where is listed in
+  the table below.
+
+### Cross-verification coverage
+
+"Cross-checked" means: independent re-formalizations in Coq and Agda of the
+named statements only (not translations of the Lean proof terms), bounded SMT
+scans in Z3 over finite digit boxes (not universal proofs), and exact-rational
+numeric checks. Statements not listed as cross-verified rest on the Lean
+proof alone.
+
+| Statement (Lean names) | Lean 4 | Coq 8.18 | Agda 2.6.3 | Z3 (bounded scan) | Other |
+|---|---|---|---|---|---|
+| Criterion, general *b* (`seam_iff_arith`, both directions) | ✓ | one direction only: `seam_iff_arith_one_direction` (corollary of `nogap_arith`) | one direction: `seam-iff-cor` (corollary of `nogap`) | *b* = 2..6, digits in [−3, 9]: both directions unsat | — |
+| Base-3 uniqueness (`third_digit_unique`, `cover_iff_two`) | ✓ | — | — | *b* = 3, *v* ∈ [−10, 20]: only *v* = 2 seamless | — |
+| One-sided theorems (`nogap_arith`, `nooverlap_arith`, `exact_seams_trans`) | ✓ | ✓, zero axioms (closed under the global context) | ✓, `--safe`, no postulates | *b* = 2..6, box [−3, 9]; rational-digit variant also scanned | — |
+| Defect classification, *b* − 2 threshold (`defect_classify_Z`, `defect_realize_Q`, `b_minus_2_forces_arith`, `two_defects_realize`) | ✓ | ✓, zero axioms | — | defect scans (*b* = 3..5), ℤ/ℚ separating witnesses, seam-subset forcing (*b* = 3..6) | — |
+| Max-gap finite and limit laws (`gap_le`, `gap_attain`, limit law) | ✓ | — | — | — | exact-rational check `verify_maxgap.py` (48 checks, 0 fails) |
+| Permanent-gap criterion (`permanent_gap`, `two_mem`) | ✓ | — | — | — | — |
+| Gap-formula corollary (`gap_total_formula`, `gap_zero_iff`, `seamless_iff_sqrt2`, `seam_cond_iff`; Mathlib file) | ✓ | — | — | — | rational cross-check in `seamless_validator.py` |
+| Plastic-number probe family (18 files) | ✓ | — | — | — | — |
 
 ## Files
 
@@ -72,6 +102,10 @@ Main criterion files:
   the *b* − 2 sharp threshold.
 - `T0pi_redundancy_seam_probe.lean` — deficient consecutive digit sets:
   `gap_le`, `gap_attain`, limit law with monotone convergence.
+- `T0pi_permanent_gap_probe.lean` — permanent-gap criterion for the
+  Erdős–Joó–Komornik spectrum: layer spectra *D_N*, the stability lemma
+  *D_m* ∩ [0, β^{N+1}) = *D_N* ∩ [0, β^{N+1}), a permanent gap at β = 3/2,
+  and the β = 2 witness.
 - `T0pi_gap.lean` — gap formula *g*(*s*) = |*s*² − 2|/(6*s*), uniqueness
   *s* = √2 (Mathlib).
 - `T0pi_limit_eps.lean` — ε-form of the limit law.
@@ -166,6 +200,7 @@ Expected axiom audit for the core theorems:
 | `b_minus_2_forces_arith` / `two_defects_realize` | `T0pi_defect_classification_probe.lean` | exactly *b* − 2 exact seams force an AP; any two seams can be the only inexact ones (sharp) |
 | `gap_le` / `gap_attain` | `T0pi_redundancy_seam_probe.lean` | deficient consecutive digit sets: max-gap of *Sₙ* equals (1 − *T*ₙ₋₁)/*β* (bound + attainment); limit law (*β* − 1 − *m*)/(*β*(*β* − 1)) |
 | `gap_total_formula` / `gap_zero_iff` / `seamless_iff_sqrt2` / `seam_cond_iff` | `T0pi_gap.lean` | gap formula *g*(*s*) = |*s*² − 2|/(6*s*); seamless iff *s* = √2 |
+| `permanent_gap` / `two_mem` | `T0pi_permanent_gap_probe.lean` | permanent-gap criterion for the Erdős–Joó–Komornik spectrum; β = 2 witness |
 
 ## Known limitations
 

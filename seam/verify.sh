@@ -107,6 +107,10 @@ echo "== [24/24] Compiling T0pi_borrow_general_a_pilot.lean (R2 round-23: genera
 lean T0pi_borrow_general_a_pilot.lean
 echo "    OK"
 
+echo "== [26/27] Compiling T0pi_permanent_gap_probe.lean (permanent-gap criterion for the Erdos-Joo-Komornik spectrum: layer spectra D_N, stability lemma, permanent gap at beta = 3/2, beta = 2 witness) =="
+lean T0pi_permanent_gap_probe.lean
+echo "    OK"
+
 echo "== [25/24] Axiom dependencies of main theorems =="
 tmp="$(mktemp)"
 cat T0pi_IIIa.lean >> "$tmp"

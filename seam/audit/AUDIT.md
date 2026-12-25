@@ -54,6 +54,8 @@ grep -nE "sorry|admit|native_decide|axiom " *.lean
 
 结论：全部主定理仅依赖 Lean 标准逻辑公理（`propext`、`Quot.sound`；Mathlib 路径额外引入 `Classical.choice`）。`Classical.choice` 来自 Mathlib 实数运算的标准引理链，属常规可接受范围。**零 sorryAx。**
 
+> **2026-12-25 复验注（修正上列清单的过期项）**：以当前仓库代码重跑 `verify.sh`（Lean 4.36.0），`#print axioms` 输出为：`third_digit_unique` → [propext]；`cover_iff_two`、`seam_iff_arith`、`arith_seamless`、`third_digit_seam`、`T0piBridge.seam_iff_arith_uncond` → [propext, Quot.sound]；全部纯 core 定理中仅 `T0piBridge.seam_weak_iff` 额外依赖 `Classical.choice`；`T0pi_gap.lean`（Mathlib）四定理 → [propext, Classical.choice, Quot.sound]。上列 2026-12-01 清单中 `cover_iff_two`、`seam_iff_arith`、`arith_seamless`、`third_digit_seam`、`T0piBridge.seam_iff_arith_uncond` 所列的 `Classical.choice` 已被后续版本消除。
+
 ## 5. 前提边界与退化测试（对应论文 §5.4、附录 A）
 
 - **前提边界（T0pi_bridge.lean）**：`seam_iff_arith_uncond` 在去掉 `2 ≤ b` 前提下成立（`b ≤ 1` 时两侧空真）；未使用任何数码排序假设。
